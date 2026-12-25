@@ -1,0 +1,18 @@
+name: Mistake in the kit
+description: A wrong formula, scale, threat, countermeasure, OTCC link or translation.
+labels: ["bug"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it? / أين؟
+      description: File and sheet or section, for example "workbook, sheet 7, column R".
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong and what should it be? / ما الخطأ وما الصحيح؟
+      description: English or Arabic is fine. Do not paste text from paid standards or real assessment results.
+    validations:
+      required: true

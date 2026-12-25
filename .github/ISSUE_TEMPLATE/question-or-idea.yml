@@ -1,0 +1,11 @@
+name: Question or idea
+description: Ask how to use the kit, or suggest an improvement.
+labels: ["question"]
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: Your question or idea / سؤالك أو فكرتك
+      description: English or Arabic is fine. Never share real assessment results; they are confidential.
+    validations:
+      required: true

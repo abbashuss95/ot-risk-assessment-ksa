@@ -1,0 +1,9 @@
+# never commit the paid IEC standards or official documents
+*.pdf
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+~$*
+.~lock.*
+.DS_Store

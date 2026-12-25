@@ -1,0 +1,147 @@
+# A filled example for a MADE-UP facility. Names, numbers, costs and findings are invented
+# to show how the workbook and the report look when complete. Do not reuse them as real data.
+
+facility:
+  name_en: Sample Water Treatment Plant (fictional)
+  name_ar: محطة معالجة المياه النموذجية (منشأة افتراضية)
+  owner_en: Example Water Company
+  owner_ar: شركة المياه النموذجية
+  sector_en: Water production and distribution
+  sector_ar: إنتاج وتوزيع المياه
+  description_en: Treats 200,000 m³ of water a day for about 600,000 people, with six unmanned remote reservoirs.
+  description_ar: تعالج 200 ألف متر مكعب من المياه يومياً لنحو 600 ألف نسمة، ولها ستة خزانات بعيدة غير مأهولة.
+  otcc_level: "Level 1 (example value)"
+  otcc_level_ar: "المستوى 1 (قيمة افتراضية)"
+  workshop_dates: "2026-12-14 to 2026-12-15"
+  workshop_dates_ar: "14 إلى 15 ديسمبر 2026"
+  report_date: "2026-12-20"
+  next_review: "2027-12-15"
+  tolerable: 6
+  version: "1.0"
+  in_scope_en: Treatment, pumping, chlorine safety system, SCADA, OT DMZ, remote reservoirs, laboratory analysers, vendor remote access.
+  in_scope_ar: المعالجة، الضخ، نظام سلامة الكلور، نظام SCADA، المنطقة منزوعة السلاح، الخزانات البعيدة، أجهزة المختبر، وصول المورّد عن بعد.
+  out_scope_en: Corporate IT network, billing, building management system, CCTV system.
+  out_scope_ar: شبكة الشركة، نظام الفوترة، نظام إدارة المبنى، نظام كاميرات المراقبة.
+  assumptions_en: Process safety studies from 2025 are still valid. Electrical and mechanical protections (relief valves, hard-wired trips) work as designed.
+  assumptions_ar: دراسات السلامة لعام 2025 ما زالت سارية. والحمايات الكهربائية والميكانيكية (صمامات التنفيس والفصل السلكي) تعمل كما صُممت.
+
+participants:
+  - {en: "Facilitator (OT security consultant)", ar: "الميسّر (مستشار أمن التقنية التشغيلية)"}
+  - {en: "Plant manager (risk owner)", ar: "مدير المحطة (مالك المخاطر)"}
+  - {en: "Operations supervisor", ar: "مشرف التشغيل"}
+  - {en: "Process safety engineer", ar: "مهندس سلامة العمليات"}
+  - {en: "SCADA / control engineer", ar: "مهندس التحكم وSCADA"}
+  - {en: "Network engineer", ar: "مهندس الشبكات"}
+  - {en: "IT security representative", ar: "ممثل أمن تقنية المعلومات"}
+  - {en: "SOC analyst", ar: "محلل مركز العمليات الأمنية"}
+
+assets:  # id, en, ar, type, purdue level, zone, in scope, criticality
+  - [A01, "Corporate ERP and email", "نظام الموارد والبريد للشركة", "IT server", "4", "Z0", "No", "M"]
+  - [A02, "Corporate firewall", "الجدار الناري للشركة", "Firewall", "4", "Z0", "No", "M"]
+  - [A03, "OT DMZ firewall FW-DMZ", "جدار المنطقة منزوعة السلاح FW-DMZ", "Firewall", "3.5", "Z1", "Yes", "H"]
+  - [A04, "Historian replica HIS-02", "نسخة خادم البيانات التاريخية HIS-02", "Server", "3.5", "Z1", "Yes", "M"]
+  - [A05, "Patch and antivirus server", "خادم التحديثات ومضاد الفيروسات", "Server", "3.5", "Z1", "Yes", "M"]
+  - [A06, "Vendor VPN appliance", "جهاز VPN للمورّد", "VPN", "3.5", "Z1", "Yes", "H"]
+  - [A07, "SCADA server SCADA-01 (primary)", "خادم SCADA الرئيسي SCADA-01", "Server", "2", "Z2", "Yes", "H"]
+  - [A08, "SCADA server SCADA-02 (standby)", "خادم SCADA الاحتياطي SCADA-02", "Server", "2", "Z2", "Yes", "H"]
+  - [A09, "HMI-01 (Windows 10)", "شاشة التشغيل HMI-01 (ويندوز 10)", "HMI", "2", "Z2", "Yes", "H"]
+  - [A10, "HMI-02 and HMI-03 (Windows 7, vendor-locked)", "شاشتا التشغيل HMI-02 وHMI-03 (ويندوز 7، مقفلة من المورّد)", "HMI", "2", "Z2", "Yes", "H"]
+  - [A11, "Engineering workstation EWS-01", "محطة الهندسة EWS-01", "Workstation", "2", "Z2", "Yes", "H"]
+  - [A12, "Historian HIS-01", "خادم البيانات التاريخية HIS-01", "Server", "2", "Z2", "Yes", "M"]
+  - [A13, "Filtration PLC PLC-T1", "متحكم الترشيح PLC-T1", "PLC", "1", "Z3", "Yes", "H"]
+  - [A14, "Chlorine dosing PLC PLC-T2", "متحكم حقن الكلور PLC-T2", "PLC", "1", "Z3", "Yes", "H"]
+  - [A15, "Online chlorine analysers", "محللات الكلور المباشرة", "Instrument", "0", "Z3", "Yes", "H"]
+  - [A16, "Intake pump PLC PLC-P1", "متحكم مضخات السحب PLC-P1", "PLC", "1", "Z4", "Yes", "H"]
+  - [A17, "Distribution pump PLC PLC-P2 and drives", "متحكم مضخات التوزيع PLC-P2 ومحركاتها", "PLC", "1", "Z4", "Yes", "H"]
+  - [A18, "Industrial switches (ring)", "المبدلات الصناعية (الحلقة)", "Switch", "1", "Z4", "Yes", "M"]
+  - [A19, "Chlorine leak detection and shutdown (SIS)", "نظام كشف تسرب الكلور والإيقاف (SIS)", "SIS", "1", "Z5", "Yes", "H"]
+  - [A20, "RTUs at 6 remote reservoirs", "وحدات RTU في 6 خزانات بعيدة", "RTU", "1", "Z6", "Yes", "M"]
+  - [A21, "Cellular routers at reservoirs", "موجّهات الاتصال الخلوي في الخزانات", "Router", "1", "Z6", "Yes", "M"]
+  - [A22, "Laboratory PC and analysers", "حاسب المختبر وأجهزة التحليل", "Workstation", "2", "Z7", "Yes", "L"]
+
+zones:  # id, en, ar, purpose en, purpose ar, assets, in SUC
+  - [Z0, "Enterprise (outside scope)", "شبكة الشركة (خارج النطاق)", "Corporate IT", "تقنية المعلومات للشركة", "A01, A02", "No"]
+  - [Z1, "OT DMZ", "المنطقة منزوعة السلاح", "Buffer between corporate and OT", "عازل بين الشركة والتقنية التشغيلية", "A03-A06", "Yes"]
+  - [Z2, "Supervisory", "الإشراف", "SCADA, HMIs, engineering, historian", "SCADA والشاشات والهندسة والبيانات التاريخية", "A07-A12", "Yes"]
+  - [Z3, "Treatment control", "تحكم المعالجة", "Filtration and chlorine dosing", "الترشيح وحقن الكلور", "A13-A15", "Yes"]
+  - [Z4, "Pumping control", "تحكم الضخ", "Intake and distribution pumps", "مضخات السحب والتوزيع", "A16-A18", "Yes"]
+  - [Z5, "Safety (SIS)", "السلامة", "Chlorine leak detection and shutdown", "كشف تسرب الكلور والإيقاف", "A19", "Yes"]
+  - [Z6, "Remote reservoirs", "الخزانات البعيدة", "Level and valve control at 6 sites", "التحكم في المنسوب والصمامات في 6 مواقع", "A20, A21", "Yes"]
+  - [Z7, "Laboratory", "المختبر", "Water quality lab results", "نتائج مختبر جودة المياه", "A22", "Yes"]
+
+conduits:  # id, from, to, en, ar, allowed traffic, SL-T
+  - [C1, Z0, Z1, "Corporate to DMZ", "الشركة إلى المنطقة منزوعة السلاح", "HTTPS to historian replica only", "HTTPS لنسخة البيانات التاريخية فقط", 3]
+  - [C2, Z1, Z2, "DMZ to supervisory", "المنطقة منزوعة السلاح إلى الإشراف", "Historian replication, patch download, jump host RDP", "نسخ البيانات التاريخية، التحديثات، RDP من الخادم الوسيط", 3]
+  - [C3, Z2, Z3, "Supervisory to treatment", "الإشراف إلى المعالجة", "SCADA polling, EWS programming (on request)", "استعلام SCADA، برمجة من محطة الهندسة عند الطلب", 3]
+  - [C4, Z2, Z4, "Supervisory to pumping", "الإشراف إلى الضخ", "SCADA polling, EWS programming (on request)", "استعلام SCADA، برمجة من محطة الهندسة عند الطلب", 3]
+  - [C5, Z2, Z6, "Supervisory to remote reservoirs", "الإشراف إلى الخزانات البعيدة", "DNP3 over private cellular VPN", "DNP3 عبر VPN خلوي خاص", 3]
+  - [C6, Internet, Z1, "Vendor remote access", "وصول المورّد عن بعد", "VPN with MFA to jump host only", "VPN بتحقق متعدد إلى الخادم الوسيط فقط", 3]
+  - [C7, Z3, Z5, "Treatment to safety", "المعالجة إلى السلامة", "Read-only status from SIS", "حالة للقراءة فقط من نظام السلامة", 3]
+  - [C8, Z7, Z0, "Laboratory to corporate", "المختبر إلى الشركة", "Upload of lab reports", "رفع تقارير المختبر", 1]
+
+initial_risk:  # zone, worst case en, ar, consequence per category [safety, env, service, financial, regulatory], assumed likelihood
+  - [Z1, "Loss of historian copy and vendor path into OT", "فقدان نسخة البيانات التاريخية ومسار المورّد إلى التحكم", [1, 1, 2, 2, 3], 4]
+  - [Z2, "Operators lose view and control of the plant", "فقدان المشغّلين الرؤية والتحكم في المحطة", [2, 1, 4, 3, 4], 4]
+  - [Z3, "Wrong chlorine dose reaches the public", "وصول جرعة كلور خاطئة إلى العامة", [5, 3, 3, 3, 5], 4]
+  - [Z4, "Pumps stop or run against closed valves", "توقف المضخات أو تشغيلها على صمامات مغلقة", [2, 2, 4, 3, 3], 4]
+  - [Z5, "Chlorine leak not detected or not stopped", "عدم اكتشاف تسرب الكلور أو عدم إيقافه", [5, 4, 3, 3, 5], 4]
+  - [Z6, "Reservoir overflow or empty in one district", "فيضان خزان أو نفاده في حي واحد", [1, 2, 3, 2, 3], 4]
+  - [Z7, "Wrong lab report (online analysers still protect)", "تقرير مختبر خاطئ (المحللات المباشرة ما زالت تحمي)", [1, 1, 1, 1, 1], 4]
+
+# detailed risks: id, zone, threat, scenario en, scenario ar, weakness en, weakness ar,
+# consequence [s, e, sv, f, r], likelihood before, attacker level, existing controls en, ar,
+# countermeasures, likelihood after, consequence after, owner en, owner ar
+risks:
+  - [R01, Z2, T01, "Ransomware from a corporate PC reaches SCADA servers and HMIs", "برنامج فدية من حاسب في الشركة يصل إلى خوادم SCADA والشاشات", "Domain trust between IT and OT; firewall rule allows any traffic", "ثقة بين نطاق الشركة والتحكم؛ قاعدة جدار ناري تسمح بكل شيء", [2, 1, 4, 3, 4], 4, 3, "Antivirus on servers", "مضاد فيروسات على الخوادم", [CM11, CM01, CM17, CM15], 2, 3, "Network engineer", "مهندس الشبكات"]
+  - [R02, Z1, T02, "Attacker steals the shared vendor account and logs into SCADA from the internet", "مهاجم يسرق حساب المورّد المشترك ويدخل إلى SCADA من الإنترنت", "Always-on VPN with one shared account, no MFA", "VPN متصل دائماً بحساب مشترك ودون تحقق متعدد", [3, 1, 4, 3, 4], 4, 3, "VPN password changed yearly", "تغيير كلمة مرور VPN سنوياً", [CM05, CM02, CM16], 1, 4, "OT security lead", "مسؤول أمن التقنية التشغيلية"]
+  - [R03, Z3, T03, "Chlorine dosing set-point changed from the engineering workstation", "تغيير قيمة ضبط حقن الكلور من محطة الهندسة", "No PLC password; EWS shares the network with HMIs and the vendor path", "لا كلمة مرور على المتحكم؛ محطة الهندسة على نفس شبكة الشاشات ومسار المورّد", [5, 3, 3, 3, 5], 4, 3, "High-chlorine alarm from analysers; operator rounds", "إنذار ارتفاع الكلور من المحللات؛ جولات المشغّلين", [CM03, CM07, CM21], 1, 5, "SCADA / control engineer", "مهندس التحكم وSCADA"]
+  - [R04, Z3, T04, "Forged Modbus write commands sent to the dosing PLC", "إرسال أوامر كتابة Modbus مزوّرة إلى متحكم الحقن", "Flat network; Modbus has no login", "شبكة غير مقسّمة؛ بروتوكول Modbus بلا تحقق", [5, 3, 3, 2, 5], 3, 2, "None", "لا يوجد", [CM12, CM15], 1, 5, "Network engineer", "مهندس الشبكات"]
+  - [R05, Z2, T06, "Old Windows 7 HMIs taken over through a known weakness", "السيطرة على شاشات ويندوز 7 القديمة عبر ثغرة معروفة", "Vendor does not allow patches until the 2028 SCADA upgrade", "المورّد لا يسمح بالتحديثات حتى ترقية SCADA في 2028", [2, 1, 4, 2, 3], 4, 2, "Antivirus with old signatures", "مضاد فيروسات بتواقيع قديمة", [CM06, CM12, CM16], 2, 4, "OT security lead", "مسؤول أمن التقنية التشغيلية"]
+  - [R06, Z2, T05, "Contractor laptop or USB stick brings malware to an HMI", "حاسب مقاول أو ذاكرة USB تنقل برنامجاً خبيثاً إلى شاشة تشغيل", "USB ports open; contractors connect laptops directly", "منافذ USB مفتوحة؛ المقاولون يوصلون أجهزتهم مباشرة", [2, 1, 3, 2, 3], 4, 2, "Awareness poster", "ملصق توعوي", [CM04], 2, 3, "Operations supervisor", "مشرف التشغيل"]
+  - [R07, Z2, T08, "Attacker logs in with a default vendor password", "مهاجم يدخل بكلمة مرور افتراضية من المورّد", "Default passwords on SCADA and switches", "كلمات مرور افتراضية على SCADA والمبدلات", [3, 1, 4, 2, 3], 3, 2, "None", "لا يوجد", [CM01], 1, 4, "SCADA / control engineer", "مهندس التحكم وSCADA"]
+  - [R08, Z4, T10, "Network storm stops pump control for hours", "عاصفة شبكية توقف التحكم في المضخات لساعات", "Unmanaged switches; no storm control", "مبدلات غير مُدارة؛ لا حماية من العواصف", [1, 1, 4, 2, 3], 3, 1, "Ring network", "شبكة حلقية", [CM18, CM12, CM19], 2, 3, "Network engineer", "مهندس الشبكات"]
+  - [R09, Z4, T11, "Contractor loads the wrong PLC program during maintenance", "مقاول يحمّل برنامج متحكم خاطئاً أثناء الصيانة", "Changes agreed by phone; no test or backup first", "التغييرات تُتفق بالهاتف؛ دون اختبار أو نسخة احتياطية مسبقة", [2, 2, 3, 2, 2], 3, 1, "Supervisor present", "حضور المشرف", [CM21, CM17], 1, 3, "Operations supervisor", "مشرف التشغيل"]
+  - [R10, Z5, T09, "Safety system logic changed so a chlorine leak does not trip", "تعديل منطق نظام السلامة فلا يفصل عند تسرب الكلور", "SIS key switch left in program mode since commissioning", "مفتاح نظام السلامة متروك على وضع البرمجة منذ التشغيل", [5, 4, 3, 3, 5], 2, 4, "Gas detectors with local alarm", "كواشف غاز بإنذار محلي", [CM09, CM13], 1, 5, "Process safety engineer", "مهندس سلامة العمليات"]
+  - [R11, Z5, T14, "Tampered firmware installed on the safety controller", "تثبيت برنامج ثابت معدّل على متحكم السلامة", "Vendor engineer downloads firmware without checking it", "مهندس المورّد ينزّل البرنامج الثابت دون التحقق منه", [5, 4, 3, 3, 5], 2, 4, "Vendor is certified", "المورّد معتمد", [CM20, CM21], 1, 5, "Process safety engineer", "مهندس سلامة العمليات"]
+  - [R12, Z6, T07, "Attacker reaches a reservoir RTU over the public cellular network", "مهاجم يصل إلى RTU خزان عبر شبكة الاتصال الخلوي العامة", "RTUs on public SIMs with their web page open", "وحدات RTU على شرائح عامة وصفحتها مفتوحة", [1, 2, 3, 2, 3], 4, 3, "None", "لا يوجد", [CM14, CM02], 2, 3, "SCADA / control engineer", "مهندس التحكم وSCADA"]
+  - [R13, Z6, T13, "Intruder opens a reservoir cabinet and changes valve settings", "متسلل يفتح خزانة خزان ويغيّر ضبط الصمامات", "Padlocks only; no door alarm", "أقفال عادية فقط؛ لا إنذار للأبواب", [1, 2, 3, 2, 3], 3, 2, "Fenced site", "موقع مسوّر", [CM22], 2, 3, "Facilities manager", "مدير المرافق"]
+  - [R14, Z1, T12, "Process data and drawings copied and leaked", "نسخ بيانات العمليات والمخططات وتسريبها", "Historian copy and drawings on a share reachable from the corporate network", "نسخة البيانات والمخططات على مجلد يمكن الوصول إليه من شبكة الشركة", [1, 1, 1, 3, 3], 3, 3, "Share needs a domain login", "المجلد يحتاج دخولاً بحساب النطاق", [CM10, CM11], 2, 3, "IT security representative", "ممثل أمن تقنية المعلومات"]
+  - [R15, Z2, T15, "After an attack, systems cannot be rebuilt for days", "بعد الهجوم يتعذر إعادة بناء الأنظمة لأيام", "Backups on a NAS in the same network; never restored", "النسخ الاحتياطية على جهاز تخزين في نفس الشبكة؛ لم تُختبر قط", [2, 1, 4, 3, 3], 3, 2, "Nightly backup job", "نسخ احتياطي ليلي", [CM17, CM19], 2, 3, "Operations supervisor", "مشرف التشغيل"]
+
+# final SL-T vectors per zone [FR1..FR7], achieved today [FR1..FR7], reason for any change from the suggestion
+slt:
+  Z1: {final: 3, t: [3, 3, 2, 2, 3, 2, 1], a: [1, 1, 1, 1, 1, 0, 1], reason_en: "Same as suggested.", reason_ar: "كما هو مقترح."}
+  Z2: {final: 3, t: [3, 3, 3, 1, 3, 2, 3], a: [1, 1, 1, 1, 1, 0, 1], reason_en: "Same as suggested. Low confidentiality need.", reason_ar: "كما هو مقترح. الحاجة للسرية منخفضة."}
+  Z3: {final: 3, t: [2, 3, 3, 1, 3, 2, 3], a: [0, 0, 1, 0, 0, 0, 2], reason_en: "Same as suggested. Integrity and data flow matter most.", reason_ar: "كما هو مقترح. أهم شيء سلامة البيانات وتقييد تدفقها."}
+  Z4: {final: 2, t: [2, 2, 2, 1, 2, 1, 3], a: [0, 0, 1, 0, 0, 0, 2], reason_en: "Raised from 1: attackers who reach the supervisory zone can reach the pumps too.", reason_ar: "رُفع من 1: المهاجم الذي يصل إلى منطقة الإشراف يستطيع الوصول إلى المضخات أيضاً."}
+  Z5: {final: 3, t: [3, 3, 4, 1, 3, 2, 3], a: [1, 1, 1, 1, 2, 1, 2], reason_en: "Lowered from 4: hard-wired trips and relief valves stay independent. FR3 kept at 4.", reason_ar: "خُفّض من 4: الفصل السلكي وصمامات التنفيس مستقلة. وبقي FR3 عند 4."}
+  Z6: {final: 2, t: [2, 2, 2, 2, 2, 2, 2], a: [0, 0, 1, 0, 1, 0, 1], reason_en: "Same as suggested.", reason_ar: "كما هو مقترح."}
+  Z7: {final: 1, t: [1, 1, 1, 1, 1, 1, 1], a: [1, 1, 1, 1, 1, 1, 1], reason_en: "Initial risk tolerable; no detailed assessment.", reason_ar: "المخاطر الأولية مقبولة؛ لا حاجة لتقييم تفصيلي."}
+
+# actions: id, countermeasures, risks, en, ar, owner en, owner ar, due, cost SAR (rough), status
+actions:
+  - [A01, "CM05, CM02", "R02", "Vendor access through a jump host with MFA and approval per session", "وصول المورّد عبر خادم وسيط بتحقق متعدد وموافقة لكل جلسة", "OT security lead", "مسؤول أمن التقنية التشغيلية", "2027-03-31", 250000, "Planned"]
+  - [A02, "CM03, CM07, CM21", "R03, R09, R11", "PLC passwords, role permissions, logic change detection and change control", "كلمات مرور للمتحكمات وصلاحيات حسب الدور واكتشاف تغيّر البرامج وإدارة التغيير", "SCADA / control engineer", "مهندس التحكم وSCADA", "2027-03-31", 150000, "Planned"]
+  - [A03, "CM09, CM13", "R10", "Safety key switch in run mode with alarm; separate safety network", "مفتاح السلامة على وضع التشغيل مع إنذار؛ وفصل شبكة السلامة", "Process safety engineer", "مهندس سلامة العمليات", "2027-01-31", 50000, "In progress"]
+  - [A04, "CM11", "R01, R14", "New corporate-to-OT firewall rules and a proper OT DMZ; remove domain trust", "قواعد جدار ناري جديدة بين الشركة والتحكم ومنطقة منزوعة سلاح سليمة؛ وإلغاء الثقة بين النطاقين", "Network engineer", "مهندس الشبكات", "2027-04-30", 400000, "Planned"]
+  - [A05, "CM12", "R04, R05, R08", "Industrial firewalls between supervisory, treatment, pumping and safety zones", "جدران نارية صناعية بين مناطق الإشراف والمعالجة والضخ والسلامة", "Network engineer", "مهندس الشبكات", "2027-06-30", 600000, "Planned"]
+  - [A06, "CM01", "R01, R07", "Personal accounts for all users; remove default passwords", "حسابات شخصية لكل المستخدمين؛ وإزالة كلمات المرور الافتراضية", "SCADA / control engineer", "مهندس التحكم وSCADA", "2027-02-28", 30000, "In progress"]
+  - [A07, "CM06", "R05", "Application allow-listing on all HMIs and servers, including Windows 7", "قوائم سماح للبرامج على كل الشاشات والخوادم بما فيها ويندوز 7", "OT security lead", "مسؤول أمن التقنية التشغيلية", "2027-03-31", 120000, "Planned"]
+  - [A08, "CM04", "R06", "Block USB ports; add a scanning kiosk for contractor files", "إغلاق منافذ USB؛ وتوفير محطة فحص لملفات المقاولين", "Operations supervisor", "مشرف التشغيل", "2027-02-28", 60000, "Planned"]
+  - [A09, "CM15, CM16", "R01, R02, R04, R05", "OT network monitoring sensor and log collection sent to the SOC", "حساس مراقبة لشبكة التحكم وجمع السجلات وإرسالها لمركز العمليات الأمنية", "SOC analyst", "محلل مركز العمليات الأمنية", "2027-06-30", 700000, "Planned"]
+  - [A10, "CM17, CM19", "R01, R08, R09, R15", "Offline backups with restore tests; manual operation drills twice a year", "نسخ احتياطية غير متصلة مع اختبار الاسترجاع؛ وتدريب على التشغيل اليدوي مرتين في السنة", "Operations supervisor", "مشرف التشغيل", "2027-02-28", 40000, "In progress"]
+  - [A11, "CM14, CM02", "R12", "Private cellular network (APN) and VPN for the 6 reservoirs", "شبكة خلوية خاصة (APN) وVPN للخزانات الستة", "SCADA / control engineer", "مهندس التحكم وSCADA", "2027-05-31", 180000, "Planned"]
+  - [A12, "CM22", "R13", "Door alarms and cameras on reservoir cabinets", "إنذارات أبواب وكاميرات على خزائن الخزانات", "Facilities manager", "مدير المرافق", "2027-04-30", 200000, "Planned"]
+  - [A13, "CM10", "R14", "Move drawings to a protected share; encrypt the historian copy link", "نقل المخططات إلى مجلد محمي؛ وتشفير اتصال نسخة البيانات التاريخية", "IT security representative", "ممثل أمن تقنية المعلومات", "2027-03-31", 20000, "Planned"]
+  - [A14, "CM20", "R11", "Check firmware hashes and signatures before any install", "التحقق من بصمة البرامج الثابتة وتوقيعها قبل أي تثبيت", "Process safety engineer", "مهندس سلامة العمليات", "2027-02-28", 10000, "Planned"]
+  - [A15, "CM18", "R08", "Managed industrial switches with storm control", "مبدلات صناعية مُدارة مع حماية من العواصف", "Network engineer", "مهندس الشبكات", "2027-06-30", 220000, "Planned"]
+
+acceptances:
+  - id: RA-01
+    risk: R05
+    why_en: The HMI vendor does not support patches on HMI-02 and HMI-03 until the SCADA upgrade project in 2028.
+    why_ar: مورّد الشاشات لا يدعم تحديث HMI-02 وHMI-03 حتى مشروع ترقية SCADA في 2028.
+    compensating_en: Application allow-listing (A07), zone firewall (A05), USB blocked (A08), monitoring by the SOC (A09).
+    compensating_ar: قوائم السماح للبرامج (A07)، جدار ناري للمنطقة (A05)، إغلاق USB (A08)، مراقبة من مركز العمليات الأمنية (A09).
+    until: "2028-06-30"
+    review: "2027-06-30"

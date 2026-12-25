@@ -1,0 +1,23 @@
+Content license
+
+The content written for this project is licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+This covers:
+  - the workbook and Word templates in templates/
+  - the guides in workshop/ and docs/, and the README files
+  - data/method.yaml and data/example.yaml
+  - the generated example in examples/ and the pictures in docs/images/
+
+Attribution: "ot-risk-assessment-ksa by Abbas Alhamed, CC BY 4.0".
+
+Code in tools/, tests/ and web/ is licensed under the MIT License (see LICENSE).
+
+Not covered, and not claimed by this project:
+  - IEC 62443-3-2 and IEC 62443-3-3, published by IEC / ISA. This project follows
+    their process in its own words and uses only their identifiers (ZCR, FR, SR, SL).
+  - The NCA Operational Technology Cybersecurity Controls (OTCC-1:2022), their
+    structure and control identifiers, published by the National Cybersecurity
+    Authority (NCA) of the Kingdom of Saudi Arabia. Control titles here are short
+    paraphrases from the otcc-mapping project (CC BY 4.0, same author).

@@ -1,0 +1,321 @@
+# ot-risk-assessment-ksa - the method, scales and catalogs used by the workbook and the reports.
+#
+# UNOFFICIAL. Written for this project in our own words. It follows the order of the
+# IEC 62443-3-2 risk assessment process (step IDs ZCR 1 to ZCR 7) but does NOT reproduce
+# the standard's text. Buy and read IEC 62443-3-2 and 62443-3-3 before relying on this kit.
+# OTCC control IDs follow NCA OTCC-1:2022; titles are short paraphrases from the
+# otcc-mapping project (CC BY 4.0). Read the official NCA documents:
+#   https://nca.gov.sa/en/regulatory-documents/controls-list/otcc/
+
+meta:
+  name: ot-risk-assessment-ksa
+  version: "1.0.0"
+  date: "2026-12-25"
+
+# ---------------------------------------------------------------- workshop steps
+steps:
+  - id: "0"
+    zcr: ""
+    en: Prepare
+    ar: التحضير
+    goal_en: Agree the team, the dates, the risk scales and how much risk management will accept.
+    goal_ar: الاتفاق على الفريق والمواعيد ومقاييس المخاطر ومستوى المخاطر الذي تقبله الإدارة.
+    who_en: Facilitator, OT manager, risk/HSE representative
+    who_ar: الميسّر، مدير التقنية التشغيلية، ممثل المخاطر أو السلامة
+    inputs_en: Network drawings, asset list, process safety studies (HAZOP/PHA), last audit findings
+    inputs_ar: مخططات الشبكة، قائمة الأصول، دراسات السلامة (HAZOP/PHA)، ملاحظات آخر تدقيق
+    output_en: Signed-off scales and tolerable risk on sheet '3 Scales'
+    output_ar: مقاييس معتمدة وحد المخاطر المقبولة في ورقة '3 Scales'
+    sheet: "3 Scales"
+    time: "1-2 weeks before"
+    otcc: ["1-3-1", "1-3-1-1"]
+  - id: "1"
+    zcr: "ZCR 1"
+    en: Define the system under consideration (SUC)
+    ar: تحديد النظام محل التقييم
+    goal_en: Draw a clear line around what is assessed, what is outside, and every connection that crosses the line.
+    goal_ar: رسم حدود واضحة لما يشمله التقييم وما هو خارجه، وكل اتصال يعبر هذه الحدود.
+    who_en: Whole team
+    who_ar: الفريق كامل
+    inputs_en: Architecture drawing, asset inventory
+    inputs_ar: مخطط البنية، سجل الأصول
+    output_en: Scope sheet and asset list with every asset in or out of scope
+    output_ar: ورقة النطاق وقائمة أصول يُحدَّد فيها كل أصل داخل النطاق أو خارجه
+    sheet: "1 Scope, 2 Assets"
+    time: "2 hours"
+    otcc: ["2-1-1-1", "1-3-1-4"]
+  - id: "2"
+    zcr: "ZCR 2"
+    en: Initial (worst-case) risk
+    ar: المخاطر الأولية (أسوأ الاحتمالات)
+    goal_en: For each system, ask "what is the worst that can happen if this is fully taken over?" before counting any controls.
+    goal_ar: لكل نظام نسأل "ما أسوأ ما يمكن أن يحدث لو سيطر عليه مهاجم بالكامل؟" قبل احتساب أي ضوابط.
+    who_en: Operations, process safety, OT engineering
+    who_ar: التشغيل، سلامة العمليات، هندسة التقنية التشغيلية
+    inputs_en: Process safety studies, operations knowledge
+    inputs_ar: دراسات السلامة، خبرة التشغيل
+    output_en: Worst-case consequence and initial risk for each system group
+    output_ar: أسوأ أثر ومستوى المخاطر الأولية لكل مجموعة أنظمة
+    sheet: "4 Initial risk"
+    time: "2-3 hours"
+    otcc: ["1-3-1-1", "1-3-1-5"]
+  - id: "3"
+    zcr: "ZCR 3"
+    en: Split into zones and conduits
+    ar: التقسيم إلى مناطق وقنوات
+    goal_en: Group assets that share a purpose, a location and a level of risk into zones, and list every link between zones as a conduit.
+    goal_ar: تجميع الأصول التي تتشارك الوظيفة والموقع ومستوى المخاطر في مناطق، وتسجيل كل اتصال بين منطقتين على أنه قناة.
+    who_en: OT engineering, network team
+    who_ar: هندسة التقنية التشغيلية، فريق الشبكات
+    inputs_en: Initial risk results, network drawings, firewall rules
+    inputs_ar: نتائج المخاطر الأولية، مخططات الشبكة، قواعد الجدران النارية
+    output_en: Zone and conduit lists and a zone drawing
+    output_ar: قائمة المناطق والقنوات ومخطط المناطق
+    sheet: "5a Zones, 5b Conduits"
+    time: "3-4 hours"
+    otcc: ["2-4-1-1", "2-4-1-2", "2-4-1-3", "2-4-1-6"]
+  - id: "4"
+    zcr: "ZCR 4"
+    en: Is the initial risk already tolerable?
+    ar: هل المخاطر الأولية مقبولة أصلاً؟
+    goal_en: Zones whose worst case is already within the tolerable level can be documented and skipped; the rest go to the detailed assessment.
+    goal_ar: المناطق التي يكون أسوأ أثر لها ضمن الحد المقبول توثَّق ويُكتفى بها، والباقي ينتقل للتقييم التفصيلي.
+    who_en: Facilitator with the risk owner
+    who_ar: الميسّر مع مالك المخاطر
+    inputs_en: Initial risk, tolerable risk threshold
+    inputs_ar: المخاطر الأولية، حد المخاطر المقبولة
+    output_en: List of zones that need a detailed assessment
+    output_ar: قائمة المناطق التي تحتاج تقييماً تفصيلياً
+    sheet: "4 Initial risk, 5a Zones"
+    time: "30 minutes"
+    otcc: ["1-3-1"]
+  - id: "5"
+    zcr: "ZCR 5"
+    en: Detailed risk assessment and target security levels (SL-T)
+    ar: التقييم التفصيلي للمخاطر ومستويات الأمان المستهدفة
+    goal_en: For each zone, list realistic threat scenarios, rate likelihood and consequence with and without controls, set the SL-T and choose countermeasures until the residual risk is tolerable.
+    goal_ar: لكل منطقة نكتب سيناريوهات تهديد واقعية، ونقيّم الاحتمالية والأثر قبل الضوابط وبعدها، ونحدد مستوى الأمان المستهدف، ونختار الضوابط حتى تصبح المخاطر المتبقية مقبولة.
+    who_en: Whole team, one zone at a time
+    who_ar: الفريق كامل، منطقة منطقة
+    inputs_en: Threat catalog, vulnerability scan or audit results, existing controls
+    inputs_ar: قائمة التهديدات، نتائج فحص الثغرات أو التدقيق، الضوابط الموجودة
+    output_en: Detailed risk rows, SL-T for each zone and conduit, action plan
+    output_ar: سطور المخاطر التفصيلية، مستوى الأمان المستهدف لكل منطقة وقناة، خطة المعالجة
+    sheet: "6 Threats, 7 Detailed risk, 8 SL-T, 9 Actions"
+    time: "1-2 days"
+    otcc: ["1-3-1-2", "1-3-1-3", "1-3-1-7"]
+  - id: "6"
+    zcr: "ZCR 6"
+    en: Write the cybersecurity requirements
+    ar: كتابة متطلبات الأمن السيبراني
+    goal_en: Write down, zone by zone, the required security level, the countermeasures, the assumptions and the limits the operator must keep.
+    goal_ar: توثيق مستوى الأمان المطلوب والضوابط والافتراضات والقيود لكل منطقة، حتى يلتزم بها التشغيل والمورّدون.
+    who_en: OT security lead
+    who_ar: مسؤول أمن التقنية التشغيلية
+    inputs_en: Workbook results
+    inputs_ar: نتائج ملف التقييم
+    output_en: Zone requirements sheet (Word), ready for projects and suppliers
+    output_ar: وثيقة متطلبات لكل منطقة (Word) جاهزة للمشاريع والمورّدين
+    sheet: "templates/word: zone-requirements"
+    time: "half a day"
+    otcc: ["1-4-1-1", "1-4-1-3"]
+  - id: "7"
+    zcr: "ZCR 7"
+    en: Management approval
+    ar: اعتماد الإدارة
+    goal_en: Present the results, the action plan and the risks that remain, and get the owner's approval or acceptance in writing.
+    goal_ar: عرض النتائج وخطة المعالجة والمخاطر المتبقية، والحصول على اعتماد المالك أو قبوله كتابياً.
+    who_en: Facility manager, risk owner, cybersecurity function
+    who_ar: مدير المنشأة، مالك المخاطر، إدارة الأمن السيبراني
+    inputs_en: Management report, risk acceptance forms
+    inputs_ar: تقرير الإدارة، نماذج قبول المخاطر
+    output_en: Signed report and acceptance forms; risks entered in the company risk register
+    output_ar: تقرير ونماذج قبول موقّعة، وتسجيل المخاطر في سجل مخاطر الجهة
+    sheet: "10 Risk register; templates/word: management-report, risk-acceptance-form"
+    time: "1 hour meeting"
+    otcc: ["1-3-1-3", "1-3-1-6", "1-3-1-7"]
+
+# ---------------------------------------------------------------- scales
+likelihood:
+  - {score: 1, en: Rare, ar: نادر, hint_en: "Not expected in 10+ years; needs rare skills and inside access", hint_ar: "غير متوقع خلال 10 سنوات أو أكثر؛ يحتاج مهارات نادرة ووصولاً داخلياً"}
+  - {score: 2, en: Unlikely, ar: غير مرجّح, hint_en: "Could happen in 5-10 years; several barriers in the way", hint_ar: "قد يحدث خلال 5 إلى 10 سنوات؛ توجد عدة حواجز"}
+  - {score: 3, en: Possible, ar: ممكن, hint_en: "Could happen in 1-5 years; seen at similar sites", hint_ar: "قد يحدث خلال 1 إلى 5 سنوات؛ حدث في منشآت مشابهة"}
+  - {score: 4, en: Likely, ar: مرجّح, hint_en: "Expected within a year; easy path or known weakness", hint_ar: "متوقع خلال سنة؛ يوجد طريق سهل أو ثغرة معروفة"}
+  - {score: 5, en: Almost certain, ar: شبه مؤكد, hint_en: "Expected within months, or already seen here", hint_ar: "متوقع خلال أشهر، أو سبق أن حدث هنا"}
+
+consequence_categories:
+  - id: safety
+    en: Health and safety
+    ar: الصحة والسلامة
+    levels:
+      - {en: "No injury", ar: "لا إصابات"}
+      - {en: "First aid", ar: "إسعافات أولية"}
+      - {en: "Lost-time injury", ar: "إصابة مع انقطاع عن العمل"}
+      - {en: "Serious injury or several injured", ar: "إصابة بليغة أو عدة مصابين"}
+      - {en: "Fatality or harm to the public", ar: "وفاة أو ضرر على العامة"}
+  - id: environment
+    en: Environment
+    ar: البيئة
+    levels:
+      - {en: "No impact", ar: "لا أثر"}
+      - {en: "Small spill inside the site", ar: "تسرب بسيط داخل الموقع"}
+      - {en: "Release that must be reported", ar: "تسرب يجب الإبلاغ عنه"}
+      - {en: "Release outside the site, clean-up needed", ar: "تسرب خارج الموقع يحتاج معالجة"}
+      - {en: "Major, long-term damage", ar: "ضرر كبير طويل الأمد"}
+  - id: service
+    en: Production or service
+    ar: الإنتاج أو الخدمة
+    levels:
+      - {en: "No interruption", ar: "لا انقطاع"}
+      - {en: "Under 1 hour, no customer notices", ar: "أقل من ساعة دون أن يلاحظ العملاء"}
+      - {en: "1-8 hours or one district affected", ar: "من ساعة إلى 8 ساعات أو حي واحد متأثر"}
+      - {en: "8-48 hours or a whole city affected", ar: "من 8 إلى 48 ساعة أو مدينة كاملة متأثرة"}
+      - {en: "Over 48 hours or a region affected", ar: "أكثر من 48 ساعة أو منطقة كاملة متأثرة"}
+  - id: financial
+    en: Financial (SAR)
+    ar: مالي (ريال)
+    levels:
+      - {en: "Under 100 thousand", ar: "أقل من 100 ألف"}
+      - {en: "100 thousand to 1 million", ar: "من 100 ألف إلى مليون"}
+      - {en: "1 to 10 million", ar: "من مليون إلى 10 ملايين"}
+      - {en: "10 to 50 million", ar: "من 10 إلى 50 مليون"}
+      - {en: "Over 50 million", ar: "أكثر من 50 مليون"}
+  - id: regulatory
+    en: Regulatory and reputation
+    ar: التنظيم والسمعة
+    levels:
+      - {en: "None", ar: "لا شيء"}
+      - {en: "Internal attention only", ar: "اهتمام داخلي فقط"}
+      - {en: "Regulator asks questions; local news", ar: "استفسار من الجهة التنظيمية؛ خبر محلي"}
+      - {en: "Formal violation or national news", ar: "مخالفة رسمية أو خبر على مستوى المملكة"}
+      - {en: "Licence at risk or international news", ar: "خطر على الترخيص أو خبر دولي"}
+
+consequence_names:
+  - {score: 1, en: Negligible, ar: ضئيل}
+  - {score: 2, en: Minor, ar: بسيط}
+  - {score: 3, en: Moderate, ar: متوسط}
+  - {score: 4, en: Major, ar: كبير}
+  - {score: 5, en: Catastrophic, ar: كارثي}
+
+risk_levels:  # score = likelihood x consequence
+  - {id: Low, min: 1, max: 4, colour: "C6EFCE", en: Low, ar: منخفض}
+  - {id: Medium, min: 5, max: 9, colour: "FFEB9C", en: Medium, ar: متوسط}
+  - {id: High, min: 10, max: 16, colour: "F8CBAD", en: High, ar: مرتفع}
+  - {id: Critical, min: 17, max: 25, colour: "FF8F8F", en: Critical, ar: حرج}
+
+tolerable_default: 6  # risk scores at or below this are tolerable; management sets it in step 0
+
+# ---------------------------------------------------------------- security levels
+security_levels:
+  - {sl: 0, en: "No special protection needed", ar: "لا حاجة لحماية خاصة"}
+  - {sl: 1, en: "Protects against mistakes and casual misuse", ar: "يحمي من الأخطاء وسوء الاستخدام غير المقصود"}
+  - {sl: 2, en: "Protects against a deliberate attacker with simple tools, general IT skills and little motivation", ar: "يحمي من مهاجم متعمّد بأدوات بسيطة ومهارات تقنية عامة ودافع محدود"}
+  - {sl: 3, en: "Protects against a skilled attacker with OT knowledge, good tools and real motivation (for example a criminal group)", ar: "يحمي من مهاجم ماهر يعرف أنظمة التحكم ولديه أدوات جيدة ودافع حقيقي (مثل عصابة إجرامية)"}
+  - {sl: 4, en: "Protects against an attacker with large resources, deep OT knowledge and strong motivation (for example a state-backed group)", ar: "يحمي من مهاجم بموارد كبيرة ومعرفة عميقة بأنظمة التحكم ودافع قوي (مثل مجموعة مدعومة من دولة)"}
+
+attackers:  # threat source capability, used to suggest SL-T
+  - {level: 1, en: "Mistake or casual misuse", ar: "خطأ أو سوء استخدام غير مقصود"}
+  - {level: 2, en: "Simple attacker (general IT skills)", ar: "مهاجم بسيط (مهارات تقنية عامة)"}
+  - {level: 3, en: "Skilled attacker with OT knowledge", ar: "مهاجم ماهر يعرف أنظمة التحكم"}
+  - {level: 4, en: "State-backed attacker", ar: "مهاجم مدعوم من دولة"}
+
+# Suggested SL-T = the attacker level, capped by how bad the consequence is.
+# This is a starting point for the team's discussion, written for this kit; it is not
+# a rule from IEC 62443. The team writes the final value and its reason.
+slt_cap_by_consequence: {1: 1, 2: 1, 3: 2, 4: 3, 5: 4}
+
+foundational_requirements:
+  - {id: FR1, en: "Identification and authentication control", ar: "التحقق من الهوية", short_en: "Who are you?", short_ar: "من أنت؟"}
+  - {id: FR2, en: "Use control", ar: "التحكم في الصلاحيات", short_en: "What may you do?", short_ar: "ماذا يُسمح لك أن تفعل؟"}
+  - {id: FR3, en: "System integrity", ar: "سلامة النظام", short_en: "Has anything been changed?", short_ar: "هل تغيّر شيء دون إذن؟"}
+  - {id: FR4, en: "Data confidentiality", ar: "سرية البيانات", short_en: "Who can read the data?", short_ar: "من يستطيع قراءة البيانات؟"}
+  - {id: FR5, en: "Restricted data flow", ar: "تقييد تدفق البيانات", short_en: "Where can traffic go?", short_ar: "إلى أين تذهب حركة الشبكة؟"}
+  - {id: FR6, en: "Timely response to events", ar: "الاستجابة في الوقت المناسب", short_en: "Will we notice and react?", short_ar: "هل سنلاحظ ونتصرف؟"}
+  - {id: FR7, en: "Resource availability", ar: "توفر الموارد", short_en: "Will it keep running?", short_ar: "هل سيستمر في العمل؟"}
+
+# ---------------------------------------------------------------- threat catalog
+threats:
+  - {id: T01, en: "Ransomware spreads from the corporate network into OT", ar: "انتشار برنامج فدية من شبكة الشركة إلى شبكة التحكم", vector_en: "IT/OT link, shared accounts", vector_ar: "الاتصال بين شبكتي الشركة والتحكم، حسابات مشتركة", attacker: 3}
+  - {id: T02, en: "Attacker uses vendor remote access to reach controllers", ar: "مهاجم يستغل الوصول عن بعد للمورّد للوصول إلى المتحكمات", vector_en: "VPN, remote desktop tools", vector_ar: "الشبكة الافتراضية الخاصة، أدوات سطح المكتب البعيد", attacker: 3}
+  - {id: T03, en: "Unauthorised change of PLC logic or set-points", ar: "تعديل غير مصرّح لبرنامج المتحكم أو قيم الضبط", vector_en: "Engineering workstation, programming port", vector_ar: "محطة الهندسة، منفذ البرمجة", attacker: 3}
+  - {id: T04, en: "Unauthenticated control commands sent over the network (for example Modbus writes)", ar: "إرسال أوامر تحكم عبر الشبكة دون تحقق (مثل أوامر الكتابة في Modbus)", vector_en: "Flat control network", vector_ar: "شبكة تحكم غير مقسّمة", attacker: 2}
+  - {id: T05, en: "Malware brought in on a USB stick or laptop", ar: "برنامج خبيث يدخل عبر ذاكرة USB أو حاسب محمول", vector_en: "Removable media, contractor laptops", vector_ar: "الوسائط القابلة للإزالة، أجهزة المقاولين", attacker: 2}
+  - {id: T06, en: "HMI or server taken over through an unpatched weakness", ar: "السيطرة على شاشة التشغيل أو خادم عبر ثغرة غير مُرقّعة", vector_en: "Old Windows, missing patches", vector_ar: "إصدارات ويندوز قديمة، تحديثات ناقصة", attacker: 2}
+  - {id: T07, en: "Remote site device (RTU) reached over the cellular or radio link", ar: "الوصول إلى جهاز موقع بعيد (RTU) عبر الاتصال الخلوي أو اللاسلكي", vector_en: "Public SIM, exposed service", vector_ar: "شريحة اتصال عامة، خدمة مكشوفة", attacker: 3}
+  - {id: T08, en: "Default or shared passwords used to log in", ar: "الدخول بكلمات مرور افتراضية أو مشتركة", vector_en: "Default credentials", vector_ar: "بيانات دخول افتراضية", attacker: 2}
+  - {id: T09, en: "Safety system (SIS) tampered with or bypassed", ar: "العبث بنظام السلامة (SIS) أو تجاوزه", vector_en: "SIS engineering access, key switch left in program mode", vector_ar: "وصول هندسي لنظام السلامة، مفتاح متروك على وضع البرمجة", attacker: 4}
+  - {id: T10, en: "Network flood or failure stops control traffic", ar: "إغراق الشبكة أو تعطلها يوقف اتصالات التحكم", vector_en: "Broadcast storm, scanning, faulty device", vector_ar: "عاصفة بث، فحص شبكي، جهاز معطوب", attacker: 1}
+  - {id: T11, en: "Mistake by staff or a contractor during a change", ar: "خطأ من موظف أو مقاول أثناء تغيير", vector_en: "No change control, no test", vector_ar: "غياب إدارة التغيير والاختبار", attacker: 1}
+  - {id: T12, en: "Theft of process data or drawings", ar: "سرقة بيانات العمليات أو المخططات", vector_en: "Historian, file shares", vector_ar: "خادم البيانات التاريخية، المجلدات المشتركة", attacker: 3}
+  - {id: T13, en: "Physical access to an unlocked cabinet or remote site", ar: "دخول فعلي إلى خزانة غير مقفلة أو موقع بعيد", vector_en: "Unmanned sites", vector_ar: "مواقع غير مأهولة", attacker: 2}
+  - {id: T14, en: "Malicious or faulty software or firmware from the supply chain", ar: "برنامج أو برنامج ثابت خبيث أو معيب من سلسلة الإمداد", vector_en: "Unverified updates", vector_ar: "تحديثات غير موثّقة", attacker: 4}
+  - {id: T15, en: "Loss of backups means a long recovery after an attack", ar: "فقدان النسخ الاحتياطية يطيل التعافي بعد الهجوم", vector_en: "Backups online or untested", vector_ar: "نسخ احتياطية متصلة بالشبكة أو غير مختبرة", attacker: 2}
+
+# ---------------------------------------------------------------- countermeasure catalog
+# SR = system requirement identifier in IEC 62443-3-3 (identifier only, description in our words).
+countermeasures:
+  - {id: CM01, fr: FR1, sr: "SR 1.1, SR 1.5", en: "Personal accounts for every user, no shared or default passwords", ar: "حساب شخصي لكل مستخدم، دون كلمات مرور مشتركة أو افتراضية", otcc: "2-2-1"}
+  - {id: CM02, fr: FR1, sr: "SR 1.1 RE 2, SR 1.13", en: "Multi-factor login for all remote access", ar: "تحقق متعدد العناصر لكل وصول عن بعد", otcc: "2-2-1-7"}
+  - {id: CM03, fr: FR2, sr: "SR 2.1", en: "Role-based permissions: operators cannot change logic", ar: "صلاحيات حسب الدور: المشغّل لا يستطيع تعديل البرامج", otcc: "2-2-1"}
+  - {id: CM04, fr: FR2, sr: "SR 2.3, SR 2.4", en: "Control USB ports and portable code (allow-list, scanning kiosk)", ar: "ضبط منافذ USB والبرامج المحمولة (قائمة سماح، محطة فحص)", otcc: "2-5-1"}
+  - {id: CM05, fr: FR2, sr: "SR 2.6, SR 1.13", en: "Vendor remote access only through a jump host, approved per session and recorded", ar: "وصول المورّد عن بعد عبر خادم وسيط فقط، بموافقة لكل جلسة وتسجيل لها", otcc: "2-2-1-7"}
+  - {id: CM06, fr: FR3, sr: "SR 3.2", en: "Application allow-listing or anti-malware on HMIs and servers", ar: "قوائم السماح للبرامج أو مضاد البرمجيات الخبيثة على الشاشات والخوادم", otcc: "2-3-1-1"}
+  - {id: CM07, fr: FR3, sr: "SR 3.4", en: "Detect PLC logic changes (compare against a saved golden copy)", ar: "اكتشاف تغيّر برامج المتحكمات (مقارنة بنسخة مرجعية محفوظة)", otcc: "1-5-3"}
+  - {id: CM08, fr: FR3, sr: "SR 7.6, SR 7.7", en: "Patch and harden HMIs and servers after vendor approval", ar: "ترقيع الشاشات والخوادم وتقويتها بعد موافقة المورّد", otcc: "2-3-1-3"}
+  - {id: CM09, fr: FR3, sr: "SR 2.1, SR 3.4", en: "Keep the safety system key switch in run mode and alarm on change", ar: "إبقاء مفتاح نظام السلامة على وضع التشغيل مع إنذار عند تغييره", otcc: "2-3-1-5"}
+  - {id: CM10, fr: FR4, sr: "SR 4.1, SR 3.1", en: "Encrypt remote links (VPN) and protect drawings and backups", ar: "تشفير الاتصالات البعيدة وحماية المخططات والنسخ الاحتياطية", otcc: "2-7-1"}
+  - {id: CM11, fr: FR5, sr: "SR 5.1", en: "Firewall between corporate network and OT, with an OT DMZ", ar: "جدار ناري بين شبكة الشركة والتقنية التشغيلية مع منطقة منزوعة السلاح", otcc: "2-4-1-1"}
+  - {id: CM12, fr: FR5, sr: "SR 5.1, SR 5.2", en: "Segment control zones and allow only listed traffic between them", ar: "تقسيم مناطق التحكم والسماح فقط بالاتصالات المحددة بينها", otcc: "2-4-1-6"}
+  - {id: CM13, fr: FR5, sr: "SR 5.1 RE 1", en: "Separate the safety system network; read-only link to control", ar: "فصل شبكة نظام السلامة؛ اتصال قراءة فقط مع التحكم", otcc: "2-4-1-3"}
+  - {id: CM14, fr: FR5, sr: "SR 5.2", en: "Private APN and VPN for remote sites; no public IP addresses", ar: "شبكة اتصال خلوي خاصة وVPN للمواقع البعيدة؛ دون عناوين عامة", otcc: "2-4-1"}
+  - {id: CM15, fr: FR6, sr: "SR 6.1, SR 6.2", en: "OT network monitoring (passive sensor) watched by the SOC", ar: "مراقبة شبكة التحكم (حساس سلبي) يتابعها مركز العمليات الأمنية", otcc: "2-11-1"}
+  - {id: CM16, fr: FR6, sr: "SR 2.8, SR 6.1", en: "Collect logs from firewalls, jump host, HMIs and servers", ar: "جمع السجلات من الجدران النارية والخادم الوسيط والشاشات والخوادم", otcc: "2-11-1"}
+  - {id: CM17, fr: FR7, sr: "SR 7.3, SR 7.4", en: "Offline, tested backups of PLC programs, HMIs and servers", ar: "نسخ احتياطية غير متصلة ومختبرة للمتحكمات والشاشات والخوادم", otcc: "2-8-1"}
+  - {id: CM18, fr: FR7, sr: "SR 7.1, SR 7.7", en: "Limit network load and disable unused services and ports", ar: "تحديد حمل الشبكة وإيقاف الخدمات والمنافذ غير المستخدمة", otcc: "2-3-1-4"}
+  - {id: CM19, fr: FR7, sr: "SR 7.4", en: "Manual fallback procedure that operators have practised", ar: "إجراء تشغيل يدوي بديل تدرّب عليه المشغّلون", otcc: "3-1-1-1"}
+  - {id: CM20, fr: FR3, sr: "SR 3.4", en: "Check software and firmware integrity before installing", ar: "التحقق من سلامة البرامج والبرامج الثابتة قبل تثبيتها", otcc: "1-5-3-3"}
+  - {id: CM21, fr: FR2, sr: "-", en: "Formal change control and testing before changes go live", ar: "إدارة تغيير رسمية واختبار قبل تطبيق التغيير", otcc: "1-5-2"}
+  - {id: CM22, fr: FR2, sr: "-", en: "Locks, alarms and CCTV on cabinets and remote sites", ar: "أقفال وإنذارات وكاميرات على الخزائن والمواقع البعيدة", otcc: "2-13-1"}
+
+# ---------------------------------------------------------------- OTCC links
+otcc_links:
+  - {id: "1-3-1", en: "Establish an OT/ICS cybersecurity risk management methodology and assessments", ar: "وضع منهجية لإدارة مخاطر الأمن السيبراني للتقنية التشغيلية وإجراء التقييمات", kit_en: "Whole kit: method in docs/method.md, workbook", kit_ar: "الحقيبة كاملة: المنهجية وملف التقييم"}
+  - {id: "1-3-1-1", en: "Integrate OT/ICS cyber risk management with process safety risk management", ar: "دمج مخاطر الأمن السيبراني مع إدارة مخاطر سلامة العمليات", kit_en: "Step 0 and 2; safety consequence scale; HSE in the team", kit_ar: "الخطوتان 0 و2؛ مقياس أثر السلامة؛ ممثل السلامة في الفريق"}
+  - {id: "1-3-1-2", en: "Run risk assessments periodically, including third-party and regulatory changes", ar: "إجراء تقييم المخاطر دورياً ومع تغيّر الأطراف الخارجية أو التنظيمات", kit_en: "Step 5; review date on '0 Start'; vendor threat T02", kit_ar: "الخطوة 5؛ تاريخ المراجعة؛ تهديد المورّد T02"}
+  - {id: "1-3-1-3", en: "Record OT/ICS cyber risks in the organizational risk register", ar: "تسجيل مخاطر التقنية التشغيلية في سجل مخاطر الجهة", kit_en: "Sheet '10 Risk register' (copy into the company register)", kit_ar: "ورقة '10 Risk register' (تُنسخ إلى سجل الجهة)"}
+  - {id: "1-3-1-4", en: "Assign each OT/ICS facility a level using the approved method", ar: "تحديد مستوى كل منشأة تقنية تشغيلية بالطريقة المعتمدة", kit_en: "Facility level field on '1 Scope'", kit_ar: "حقل مستوى المنشأة في ورقة النطاق"}
+  - {id: "1-3-1-5", en: "Include qualitative cyber risk analysis in Process Hazard Analysis (PHA)", ar: "تضمين تحليل نوعي للمخاطر السيبرانية في تحليل مخاطر العمليات (PHA)", kit_en: "Step 2 uses PHA results; cyber scenarios can go back into the next PHA", kit_ar: "الخطوة 2 تستخدم نتائج PHA؛ ويمكن إعادة السيناريوهات السيبرانية إلى PHA القادم"}
+  - {id: "1-3-1-6", en: "Document and approve justification for requirements that cannot be implemented", ar: "توثيق واعتماد مبررات المتطلبات التي يتعذر تطبيقها", kit_en: "Risk acceptance form", kit_ar: "نموذج قبول المخاطر"}
+  - {id: "1-3-1-7", en: "Define, approve and reassess compensating controls for accepted risks", ar: "تحديد الضوابط التعويضية للمخاطر المقبولة واعتمادها وإعادة تقييمها", kit_en: "Risk acceptance form (compensating controls, review date)", kit_ar: "نموذج قبول المخاطر (الضوابط التعويضية وتاريخ المراجعة)"}
+  - {id: "2-4-1-1", en: "Segment the OT/ICS environment logically or physically from other networks", ar: "فصل بيئة التقنية التشغيلية منطقياً أو فعلياً عن الشبكات الأخرى", kit_en: "Step 3 zones and conduits", kit_ar: "الخطوة 3 المناطق والقنوات"}
+  - {id: "2-4-1-3", en: "Segment Safety Instrumented Systems from other OT/ICS networks", ar: "فصل أنظمة السلامة عن شبكات التحكم الأخرى", kit_en: "Step 3: the safety system is always its own zone", kit_ar: "الخطوة 3: نظام السلامة دائماً منطقة مستقلة"}
+  - {id: "2-4-1-6", en: "Minimize communications, services and connections between zones", ar: "تقليل الاتصالات والخدمات والروابط بين المناطق", kit_en: "Conduit list: allowed traffic column", kit_ar: "قائمة القنوات: عمود الاتصالات المسموحة"}
+  - {id: "1-4-1-3", en: "Apply secure-by-design principles to OT/ICS architecture", ar: "تطبيق مبادئ الأمان من التصميم على بنية التقنية التشغيلية", kit_en: "Step 6 zone requirements for new projects", kit_ar: "الخطوة 6 متطلبات المناطق للمشاريع الجديدة"}
+
+# ---------------------------------------------------------------- glossary
+glossary:
+  - {en: "OT (Operational Technology)", ar: "التقنية التشغيلية", def_en: "Systems that control physical processes: pumps, valves, turbines.", def_ar: "الأنظمة التي تتحكم في العمليات الفعلية مثل المضخات والصمامات والتوربينات."}
+  - {en: "ICS / IACS", ar: "أنظمة التحكم الصناعي", def_en: "Industrial control systems; IEC 62443 calls them IACS.", def_ar: "أنظمة التحكم الصناعي، وتسميها IEC 62443 اختصاراً IACS."}
+  - {en: "SUC (System under consideration)", ar: "النظام محل التقييم", def_en: "Everything inside the line you draw for this assessment.", def_ar: "كل ما يقع داخل الحدود التي ترسمها لهذا التقييم."}
+  - {en: "Zone", ar: "منطقة", def_en: "A group of assets with the same security needs, protected together.", def_ar: "مجموعة أصول لها نفس متطلبات الأمان وتُحمى معاً."}
+  - {en: "Conduit", ar: "قناة", def_en: "A communication path between two zones, with its own protection.", def_ar: "مسار اتصال بين منطقتين وله حمايته الخاصة."}
+  - {en: "Threat scenario", ar: "سيناريو التهديد", def_en: "A short story: who attacks, how, and what happens.", def_ar: "قصة قصيرة: من يهاجم، وكيف، وماذا يحدث."}
+  - {en: "Likelihood", ar: "الاحتمالية", def_en: "How likely the scenario is, from 1 (rare) to 5 (almost certain).", def_ar: "مدى احتمال حدوث السيناريو من 1 (نادر) إلى 5 (شبه مؤكد)."}
+  - {en: "Consequence", ar: "الأثر", def_en: "How bad the result is, from 1 (negligible) to 5 (catastrophic). Take the worst category.", def_ar: "مدى سوء النتيجة من 1 (ضئيل) إلى 5 (كارثي). نأخذ أسوأ فئة."}
+  - {en: "Risk score", ar: "درجة المخاطر", def_en: "Likelihood x consequence, from 1 to 25.", def_ar: "الاحتمالية × الأثر، من 1 إلى 25."}
+  - {en: "Unmitigated risk", ar: "المخاطر قبل الضوابط", def_en: "Risk if none of the listed countermeasures work.", def_ar: "المخاطر لو لم تعمل أي من الضوابط المذكورة."}
+  - {en: "Residual risk", ar: "المخاطر المتبقية", def_en: "Risk left after the planned countermeasures are in place.", def_ar: "المخاطر الباقية بعد تطبيق الضوابط المخطط لها."}
+  - {en: "Tolerable risk", ar: "المخاطر المقبولة", def_en: "The highest risk score management agrees to live with.", def_ar: "أعلى درجة مخاطر توافق الإدارة على التعايش معها."}
+  - {en: "Countermeasure", ar: "ضابط أو إجراء معالجة", def_en: "A technical or procedural control that lowers likelihood or consequence.", def_ar: "ضابط تقني أو إجرائي يخفض الاحتمالية أو الأثر."}
+  - {en: "Compensating control", ar: "ضابط تعويضي", def_en: "A different control used when the normal one cannot be applied.", def_ar: "ضابط بديل يُستخدم عندما يتعذر تطبيق الضابط المعتاد."}
+  - {en: "SL (Security level)", ar: "مستوى الأمان", def_en: "0 to 4: how strong an attacker the zone must resist.", def_ar: "من 0 إلى 4: قوة المهاجم الذي يجب أن تصمد أمامه المنطقة."}
+  - {en: "SL-T (Target)", ar: "مستوى الأمان المستهدف", def_en: "The level the zone needs, decided in this workshop.", def_ar: "المستوى الذي تحتاجه المنطقة، ويُقرَّر في هذه الورشة."}
+  - {en: "SL-A (Achieved)", ar: "مستوى الأمان المتحقق", def_en: "The level the zone really has today.", def_ar: "المستوى الذي تملكه المنطقة فعلياً اليوم."}
+  - {en: "SL-C (Capability)", ar: "قدرة مستوى الأمان", def_en: "The level a product can reach if configured well (from the vendor).", def_ar: "المستوى الذي يستطيع المنتج بلوغه إذا ضُبط جيداً (من المورّد)."}
+  - {en: "FR (Foundational requirement)", ar: "المتطلب الأساسي", def_en: "The seven areas IEC 62443 uses to group security requirements (FR1-FR7).", def_ar: "المجالات السبعة التي تجمع بها IEC 62443 متطلبات الأمان (FR1-FR7)."}
+  - {en: "SR (System requirement)", ar: "متطلب النظام", def_en: "A numbered requirement in IEC 62443-3-3, for example SR 5.1.", def_ar: "متطلب مرقّم في IEC 62443-3-3، مثل SR 5.1."}
+  - {en: "DMZ", ar: "المنطقة منزوعة السلاح", def_en: "A buffer zone between the corporate network and OT; no direct traffic crosses it.", def_ar: "منطقة عازلة بين شبكة الشركة والتقنية التشغيلية؛ لا يعبرها اتصال مباشر."}
+  - {en: "SIS (Safety instrumented system)", ar: "نظام السلامة الآلي", def_en: "Independent system that shuts the process down safely.", def_ar: "نظام مستقل يوقف العملية بأمان عند الخطر."}
+  - {en: "PHA / HAZOP", ar: "تحليل مخاطر العمليات", def_en: "Process safety studies that list what can go wrong in the plant.", def_ar: "دراسات سلامة العمليات التي تحصر ما قد يحدث من أخطاء في المصنع."}
+  - {en: "Risk owner", ar: "مالك المخاطر", def_en: "The manager who decides and signs for a risk.", def_ar: "المدير الذي يقرر بشأن المخاطر ويوقّع عليها."}
+  - {en: "OTCC", ar: "ضوابط الأمن السيبراني للأنظمة التشغيلية", def_en: "NCA Operational Technology Cybersecurity Controls (OTCC-1:2022).", def_ar: "ضوابط الأمن السيبراني للأنظمة التشغيلية الصادرة من الهيئة الوطنية للأمن السيبراني (OTCC-1:2022)."}
