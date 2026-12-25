@@ -44,6 +44,16 @@ td.cur{outline:3px solid #222;outline-offset:-3px;font-weight:700}
 .wide{grid-column:1/-1}
 footer{max-width:980px;margin:0 auto;padding:8px 16px 28px;color:var(--muted);font-size:.85rem}
 a{color:var(--teal)}
+@page{size:A4;margin:15mm}
+@media print{
+  body{background:#fff}
+  header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header button{display:none}
+  main{display:block;max-width:none;padding:0}
+  section{break-inside:avoid;margin-bottom:10px}
+  .box,td,.verdict{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  footer{padding:8px 0 0}
+}
 </style>
 </head>
 <body>

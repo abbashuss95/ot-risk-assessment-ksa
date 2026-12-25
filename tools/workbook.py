@@ -820,6 +820,12 @@ def sheet_about(wb) -> None:
     ]
     for i, t in enumerate(lines, start=4):
         ws.cell(i, 1, t).alignment = RTL if is_ar(t) else WRAP
+    ws.page_setup.orientation = "landscape"
+    ws.page_setup.paperSize = ws.PAPERSIZE_A4
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 0
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.oddFooter.center.text = f"{REPO} - &A - &P/&N"
 
 
 # ---------------------------------------------------------------- build

@@ -317,3 +317,16 @@ def test_shipped_workbooks_carry_calculated_values():
     assert ex[wbmod.S_RISK].cell(wbmod.FIRST, wbmod.RC["rb"]).value == 16
     tpl = load_workbook(TEMPLATE, data_only=True)
     assert tpl[wbmod.S_DASH]["B9"].value == 0
+
+
+def test_libreoffice_print_margins():
+    """Every printed page of every shipped Word and Excel file keeps a blank margin on all four sides."""
+    if not SOFFICE or not shutil.which("pdftoppm"):
+        pytest.skip("LibreOffice or pdftoppm not installed")
+    import check_print
+    assert check_print.check(check_print.shipped_files()) == []
+
+
+def test_calculator_has_print_layout():
+    html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
+    assert "@media print" in html and "@page" in html

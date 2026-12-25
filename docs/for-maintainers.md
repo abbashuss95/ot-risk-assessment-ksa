@@ -20,6 +20,7 @@ pip install -r tools/requirements.txt
 python tools/build.py
 python tools/make_example.py
 python tools/make_images.py   # only when the look of a file changed
+python tools/check_print.py   # every printed page keeps a margin; needs LibreOffice and pdftoppm
 ruff check tools tests
 pytest -q
 ```
@@ -35,6 +36,7 @@ The calculator screenshots were taken with headless Chromium through `puppeteer-
 - `docs/catalog.md` and the example README match the data.
 - Every image and relative link in the READMEs exists.
 - **Formulas:** CI installs LibreOffice, recalculates the template and the example, and compares every score, level, SL-T suggestion, gap, dashboard count and heat-map cell with the Python arithmetic. It also changes the tolerable score and checks the dashboard follows. A broken formula fails the build.
+- **Print margins:** every Word and Excel file is printed to PDF and each page is measured; content closer than 8 mm to any paper edge (for example right-to-left text cut at the right edge) fails the build. `tools/check_print.py` also takes a PDF, which is how the calculator's printout was checked (Chromium, A4, both languages).
 - Arabic Word files are right-to-left; the example report contains the right numbers.
 
 ## Rules for the data
