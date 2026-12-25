@@ -18,6 +18,10 @@ from pathlib import Path
 from openpyxl import load_workbook
 from PIL import Image, ImageChops
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import workbook  # noqa: E402
+from common import load_example, load_method  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 IMAGES = ROOT / "docs" / "images"
 EX = ROOT / "examples" / "sample-water-plant"
@@ -25,7 +29,7 @@ WB = EX / "OT-Risk-Assessment-example.xlsx"
 
 # (sheet, print area, columns to hide, output name)
 SHOTS = [
-    ("0 Start", "A1:F20", "", "workbook-start.png"),
+    ("0 Start", "A1:G20", "", "workbook-start.png"),
     ("3 Scales", "A1:H25", "", "workbook-scales.png"),
     ("4 Initial risk", "A1:O11", "D", "workbook-initial-risk.png"),
     ("5a Zones", "A1:K12", "E", "workbook-zones.png"),
@@ -81,7 +85,11 @@ def side_by_side(imgs: list[Image.Image], gap: int = 24) -> Image.Image:
 
 
 def sheet_shot(sheet: str, area: str, hide: str, out: Path, tmp: Path) -> None:
-    wb = load_workbook(WB)
+    # Start from the builder's own file: the LibreOffice-saved copy groups columns, which breaks hiding them
+    src = tmp / "example-raw.xlsx"
+    if not src.exists():
+        workbook.build(load_method(), src, load_example())
+    wb = load_workbook(src)
     for ws in wb.worksheets:
         ws.sheet_state = "visible" if ws.title == sheet else "hidden"
     wb.active = wb.sheetnames.index(sheet)

@@ -7,9 +7,12 @@ LibreOffice, Google Sheets and Numbers (no macros, no MAXIFS, no dynamic arrays)
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from openpyxl import Workbook
+from openpyxl.cell.rich_text import CellRichText, TextBlock
+from openpyxl.cell.text import InlineFont
 from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as L
@@ -55,14 +58,34 @@ def is_ar(text) -> bool:
 
 
 # ---------------------------------------------------------------- styling helpers
+def split_note(note: str) -> tuple[str, str]:
+    """'English text. Arabic text.' -> ('English text.', 'Arabic text.')"""
+    m = re.search(r"[\u0600-\u06ff]", note)
+    if not m:
+        return note.strip(), ""
+    i = note.rfind(". ", 0, m.start())
+    i = i + 1 if i >= 0 else m.start()
+    return note[:i].strip(), note[i:].strip()
+
+
 def title(ws, en: str, ar: str, note: str = "") -> None:
+    """Row 1 English title, row 2 Arabic title (and Arabic note), row 3 English note.
+
+    English and Arabic never share a cell here, so neither is reordered or cut off.
+    """
     ws["A1"] = en
     ws["A1"].font = Font(bold=True, size=16, color=TEAL)
-    ws["A2"] = ar
-    ws["A2"].font = Font(bold=True, size=13, color=TEAL)
-    ws["A2"].alignment = Alignment(horizontal="left")
-    if note:
-        ws["A3"] = note
+    ar = re.sub(r"^\d+[a-z]?\.\s*", "", ar)  # a leading "8." would jump to the wrong side in Arabic
+    en_note, ar_note = split_note(note) if note else ("", "")
+    if ar_note:
+        ws["A2"] = CellRichText(TextBlock(InlineFont(b=True, sz=13, color=TEAL), ar),
+                                TextBlock(InlineFont(i=True, sz=11, color="595959"), "   " + ar_note))
+    else:
+        ws["A2"] = ar
+        ws["A2"].font = Font(bold=True, size=13, color=TEAL)
+    ws["A2"].alignment = Alignment(horizontal="left", readingOrder=2)
+    if en_note:
+        ws["A3"] = en_note
         ws["A3"].font = Font(italic=True, color="595959")
     ws.sheet_view.showGridLines = False
 
@@ -73,7 +96,6 @@ def headers(ws, cols: list[tuple[str, str, int]], row: int = HEAD) -> None:
         c = ws.cell(row=row, column=i, value=f"{en}\n{ar}")
         c.font, c.fill, c.alignment, c.border = HEAD_FONT, HEAD_FILL, CENTER, BOX
         ws.column_dimensions[L(i)].width = w
-    ws.row_dimensions[row].height = 46
     ws.freeze_panes = ws.cell(row=row + 1, column=2)
 
 
@@ -143,7 +165,7 @@ def sheet_start(wb, m: dict, ex: dict | None) -> None:
           "Free kit, unofficial. Follows the steps of IEC 62443-3-2 in plain words. "
           "حقيبة مجانية غير رسمية تتبع خطوات IEC 62443-3-2 بلغة بسيطة.")
     ws.column_dimensions["A"].width = 8
-    for col, w in zip("BCDEF", (34, 34, 22, 40, 14), strict=True):
+    for col, w in zip("BCDEFG", (34, 34, 22, 34, 34, 14), strict=True):
         ws.column_dimensions[col].width = w
     tips = [
         ("Yellow cells are for you to type in. Grey cells calculate themselves.",
@@ -160,26 +182,25 @@ def sheet_start(wb, m: dict, ex: dict | None) -> None:
         ws.cell(r, 2, en).alignment = WRAP
         ws.cell(r, 4, ar).alignment = RTL
         ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=3)
-        ws.merge_cells(start_row=r, start_column=4, end_row=r, end_column=6)
+        ws.merge_cells(start_row=r, start_column=4, end_row=r, end_column=7)
         ws.row_dimensions[r].height = 30
         r += 1
     r += 1
     cols = [("Step", "الخطوة", 8), ("What you do", "ماذا تفعل", 34), ("ماذا تفعل", "بالعربي", 34),
-            ("Sheet", "الورقة", 22), ("Output", "الناتج", 40), ("IEC 62443-3-2", "الخطوة في المعيار", 14)]
+            ("Sheet", "الورقة", 22), ("Output", "الناتج", 34), ("الناتج", "بالعربي", 34),
+            ("IEC 62443-3-2", "الخطوة في المعيار", 14)]
     for i, (en, ar, _w) in enumerate(cols, start=1):
         c = ws.cell(r, i, f"{en}\n{ar}")
         c.font, c.fill, c.alignment, c.border = HEAD_FONT, HEAD_FILL, CENTER, BOX
-    ws.row_dimensions[r].height = 34
     for s in m["steps"]:
         r += 1
         sep_en = " " if s["en"].endswith("?") else ": "
         sep_ar = " " if s["ar"].endswith("؟") else ": "
         put(ws, r, [s["id"], f"{s['en']}{sep_en}{s['goal_en']}", f"{s['ar']}{sep_ar}{s['goal_ar']}", s["sheet"],
-                    f"{s['output_en']}\n{s['output_ar']}", s["zcr"] or "-"])
-        for c in range(1, 7):
+                    s["output_en"], s["output_ar"], s["zcr"] or "-"])
+        for c in range(1, 8):
             ws.cell(r, c).border = BOX
-            ws.cell(r, c).alignment = RTL if c == 3 else (CENTER if c in (1, 6) else WRAP)
-        ws.row_dimensions[r].height = 100
+            ws.cell(r, c).alignment = RTL if c in (3, 6) else (CENTER if c in (1, 7) else WRAP)
     r += 2
     ws.cell(r, 2, "Before you trust the result / قبل أن تعتمد النتيجة").font = Font(bold=True, color=TEAL)
     for en, ar in [
@@ -192,7 +213,7 @@ def sheet_start(wb, m: dict, ex: dict | None) -> None:
         ws.cell(r, 2, en).alignment = WRAP
         ws.cell(r, 4, ar).alignment = RTL
         ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=3)
-        ws.merge_cells(start_row=r, start_column=4, end_row=r, end_column=6)
+        ws.merge_cells(start_row=r, start_column=4, end_row=r, end_column=7)
         ws.row_dimensions[r].height = 30
     ws.page_setup.orientation = "landscape"
     ws.page_setup.fitToWidth = 1
@@ -234,7 +255,6 @@ def sheet_scope(wb, ex: dict | None) -> None:
             v_en = f.get(f"{key}_en", f.get(key))
             v_ar = f.get(f"{key}_ar", None) if (f"{key}_ar" in f or f"{key}_en" in f) else f.get(key)
         put(ws, r, [en, ar, v_en, v_ar])
-        ws.row_dimensions[r].height = 44
     body(ws, FIRST, FIRST + len(SCOPE_FIELDS) - 1, 4, inputs={3, 4}, rtl={2, 4})
     ws.freeze_panes = None
     landscape(ws)
@@ -274,7 +294,6 @@ def sheet_scales(wb, m: dict, ex: dict | None) -> None:
         for i, v in enumerate(vals, start=1):
             c = ws.cell(row, i, v)
             c.font, c.fill, c.alignment, c.border = HEAD_FONT, HEAD_FILL, CENTER, BOX
-        ws.row_dimensions[row].height = 34
 
     ws["A4"] = "Tolerable risk: scores at or below this are accepted / حد المخاطر المقبولة: الدرجات المساوية له أو الأقل مقبولة"
     ws["A4"].font = Font(bold=True)
@@ -295,7 +314,6 @@ def sheet_scales(wb, m: dict, ex: dict | None) -> None:
         for c in range(1, 6):
             ws.cell(r, c).border = BOX
             ws.cell(r, c).alignment = RTL if c in (3, 5) else (CENTER if c == 1 else WRAP)
-        ws.row_dimensions[r].height = 32
 
     r += 2
     ws.cell(r, 1, "Consequence: score each category, the worst one counts / الأثر: قيّم كل فئة، والأسوأ هو المعتمد").font \
@@ -312,7 +330,6 @@ def sheet_scales(wb, m: dict, ex: dict | None) -> None:
         for c in range(1, 9):
             ws.cell(r, c).border = BOX
             ws.cell(r, c).alignment = RTL if c == 3 else (CENTER if c == 1 else WRAP)
-        ws.row_dimensions[r].height = 44
 
     r += 2
     head(r, ["From\nمن", "To\nإلى", "Risk level", "مستوى المخاطر"])
@@ -347,7 +364,6 @@ def sheet_scales(wb, m: dict, ex: dict | None) -> None:
         for c in range(1, 4):
             ws.cell(r, c).border = BOX
             ws.cell(r, c).alignment = RTL if c == 3 else (CENTER if c == 1 else WRAP)
-        ws.row_dimensions[r].height = 44
 
     r += 2
     head(r, ["Level\nالمستوى", "Attacker (threat source)", "المهاجم (مصدر التهديد)"])
@@ -386,8 +402,8 @@ def sheet_initial(wb, m: dict, ex: dict | None) -> None:
           "One row per zone or system group. Consequence 0-5 per category (0 = not relevant). "
           "سطر لكل منطقة أو مجموعة أنظمة. الأثر من 0 إلى 5 لكل فئة.")
     cols = [("Zone", "المنطقة", 9), ("Zone name", "اسم المنطقة", 22), ("Worst case", "أسوأ ما يمكن", 36),
-            ("أسوأ ما يمكن", "بالعربي", 36)] + [(en, ar, 10) for en, ar in CAT_HEAD] + [
-        ("Consequence", "الأثر", 11), ("Assumed likelihood", "الاحتمالية المفترضة", 12), ("Initial risk", "المخاطر الأولية", 10),
+            ("أسوأ ما يمكن", "بالعربي", 36)] + [(en, ar, 13) for en, ar in CAT_HEAD] + [
+        ("Consequence", "الأثر", 14), ("Assumed likelihood", "الاحتمالية المفترضة", 13), ("Initial risk", "المخاطر الأولية", 10),
         ("Level", "المستوى", 16), ("Tolerable?", "مقبولة؟", 10), ("Next step", "الخطوة التالية", 24)]
     headers(ws, cols)
     lr = last("initial")
@@ -497,12 +513,12 @@ RISK_COLS = [
     ("ID", "الرقم", 7), ("Zone", "المنطقة", 8), ("Threat", "التهديد", 8),
     ("Scenario: who, how, what happens", "السيناريو: من وكيف وماذا يحدث", 34), ("السيناريو", "بالعربي", 34),
     ("Weakness used", "الثغرة المستغلة", 30), ("الثغرة المستغلة", "بالعربي", 30),
-] + [(en, ar, 8) for en, ar in CAT_HEAD] + [
-    ("Consequence", "الأثر", 9), ("Likelihood before", "الاحتمالية قبل", 9), ("Risk before", "المخاطر قبل", 8),
-    ("Level before", "المستوى قبل", 14), ("Attacker (1-4)", "المهاجم", 8), ("Suggested SL-T", "المستوى المقترح", 9),
+] + [(en, ar, 13) for en, ar in CAT_HEAD] + [
+    ("Consequence", "الأثر", 14), ("Likelihood before", "الاحتمالية قبل", 12), ("Risk before", "المخاطر قبل", 10),
+    ("Level before", "المستوى قبل", 15), ("Attacker (1-4)", "المهاجم", 11), ("Suggested SL-T", "المستوى المقترح", 12),
     ("Existing controls", "الضوابط الحالية", 26), ("الضوابط الحالية", "بالعربي", 26),
-    ("New countermeasures (IDs)", "الضوابط الجديدة", 16), ("Likelihood after", "الاحتمالية بعد", 9),
-    ("Consequence after", "الأثر بعد", 9), ("Risk after", "المخاطر بعد", 8), ("Level after", "المستوى بعد", 14),
+    ("New countermeasures (IDs)", "الضوابط الجديدة", 16), ("Likelihood after", "الاحتمالية بعد", 12),
+    ("Consequence after", "الأثر بعد", 14), ("Risk after", "المخاطر بعد", 10), ("Level after", "المستوى بعد", 15),
     ("Tolerable after?", "مقبولة بعد؟", 12), ("Risk owner", "مالك المخاطر", 22),
 ]
 # column numbers (1-based) used in formulas elsewhere
@@ -560,12 +576,11 @@ def sheet_risk(wb, m: dict, ex: dict | None) -> None:
             row = FIRST + i
             vals = {"id": rid, "zone": zone, "threat": threat, "sc_en": sc_en, "sc_ar": sc_ar, "wk_en": wk_en,
                     "wk_ar": wk_ar, "lb": l_before, "att": attacker, "ex_en": ex_en, "ex_ar": ex_ar,
-                    "cms": ", ".join(cms), "la": l_after, "ca": c_after, "owner": f"{own_en} / {own_ar}"}
+                    "cms": ", ".join(cms), "la": l_after, "ca": c_after, "owner": f"{own_en}\n{own_ar}"}
             for k, v in vals.items():
                 ws.cell(row, RC[k], v)
             for k, v in zip(("s", "e", "sv", "f", "r"), cons, strict=True):
                 ws.cell(row, RC[k], v)
-            ws.row_dimensions[row].height = 58
     ws.auto_filter.ref = f"A{HEAD}:{L(len(RISK_COLS))}{lr}"
     landscape(ws)
 
@@ -620,7 +635,6 @@ def sheet_slt(wb, m: dict, ex: dict | None) -> None:
                 if s["t"][k] != s["final"]:
                     ws.cell(r, t0 + k, s["t"][k])
                 ws.cell(r, a0 + k, s["a"][k])
-            ws.row_dimensions[r].height = 46
             i += 1
     landscape(ws)
 
@@ -630,7 +644,7 @@ def sheet_actions(wb, ex: dict | None) -> None:
     title(ws, "9. Action plan", "9. خطة المعالجة",
           "Group countermeasures into projects with an owner, a date and a rough cost. "
           "اجمع الضوابط في مشاريع لكل منها مسؤول وتاريخ وتكلفة تقديرية.")
-    cols = [("ID", "الرقم", 7), ("Countermeasures", "الضوابط", 14), ("Risks it lowers", "المخاطر التي يخفضها", 16),
+    cols = [("ID", "الرقم", 7), ("Countermeasures", "الضوابط", 19), ("Risks it lowers", "المخاطر التي يخفضها", 16),
             ("Action", "الإجراء", 40), ("الإجراء", "بالعربي", 40), ("Owner", "المسؤول", 22), ("Due date", "التاريخ", 12),
             ("Rough cost (SAR)", "التكلفة التقديرية (ريال)", 14), ("Status", "الحالة", 12), ("Notes", "ملاحظات", 24)]
     headers(ws, cols)
@@ -644,8 +658,7 @@ def sheet_actions(wb, ex: dict | None) -> None:
         import datetime as dt
         for i, a in enumerate(ex["actions"]):
             r = FIRST + i
-            put(ws, r, [a[0], a[1], a[2], a[3], a[4], f"{a[5]} / {a[6]}", dt.date.fromisoformat(a[7]), a[8], a[9]])
-            ws.row_dimensions[r].height = 44
+            put(ws, r, [a[0], a[1], a[2], a[3], a[4], f"{a[5]}\n{a[6]}", dt.date.fromisoformat(a[7]), a[8], a[9]])
     ws.auto_filter.ref = f"A{HEAD}:J{lr}"
     landscape(ws)
 
@@ -695,7 +708,6 @@ def sheet_dashboard(wb, m: dict) -> None:
         for i, v in enumerate(vals):
             cell = ws.cell(row, c0 + i, v)
             cell.font, cell.fill, cell.alignment, cell.border = HEAD_FONT, HEAD_FILL, CENTER, BOX
-        ws.row_dimensions[row].height = 44
 
     def cell(row: int, c: int, v, bold: bool = False):
         x = ws.cell(row, c, v)
@@ -752,8 +764,9 @@ def sheet_dashboard(wb, m: dict) -> None:
 
     heatmap(13, 1, "Heat map before", "خريطة المخاطر قبل", "lb", "c")
     heatmap(13, 8, "Heat map after", "خريطة المخاطر بعد", "la", "ca")
-    ws.cell(21, 1, "Numbers = how many risks fall in each cell. Empty = none. "
-                   "الأرقام = عدد المخاطر في كل خانة.").font = Font(italic=True, color="595959")
+    ws.cell(21, 1, "Numbers = how many risks fall in each cell. Empty = none.").font = Font(italic=True, color="595959")
+    ws.cell(21, 13, "الأرقام = عدد المخاطر في كل خانة، والفارغة لا شيء.").font = Font(italic=True, color="595959")
+    ws.cell(21, 13).alignment = Alignment(horizontal="right", readingOrder=2)
 
     head(23, 1, ["Zone\nالمنطقة", "Initial risk\nالأولية", "Risks\nالمخاطر", "Suggested SL-T\nالمقترح",
                  "Final SL-T\nالنهائي", "Biggest gap\nأكبر فجوة"])
@@ -835,7 +848,7 @@ def build(m: dict, out: Path, ex: dict | None = None) -> None:
         wb, S_CM, "12. Countermeasures (starting list)", "12. الضوابط المقترحة (قائمة للبداية)",
         "SR = requirement number in IEC 62443-3-3 (identifier only; read the standard for the real text).",
         [("ID", "الرقم", 8), ("FR", "المتطلب الأساسي", 26), ("Countermeasure", "الضابط", 50), ("الضابط", "بالعربي", 50),
-         ("IEC 62443-3-3 SR", "المتطلب", 16), ("OTCC", "ضوابط OTCC", 10)],
+         ("IEC 62443-3-3 SR", "المتطلب", 16), ("OTCC", "الضوابط", 10)],
         [[c["id"], f"{c['fr']} {frs[c['fr']]['en']}\n{frs[c['fr']]['ar']}", c["en"], c["ar"], c["sr"], c["otcc"]]
          for c in m["countermeasures"]], rtl={4}, center={1, 5, 6})
     sheet_catalog(

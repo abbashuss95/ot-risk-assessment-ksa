@@ -29,7 +29,7 @@ main{max-width:980px;margin:0 auto;padding:16px;display:grid;grid-template-colum
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 h2{font-size:1.05rem;margin:0 0 10px;color:var(--teal)}
 label{display:block;font-weight:600;margin:12px 0 4px}
-select{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:1rem;background:#fff;color:var(--text)}
+select{width:100%;max-width:100%;text-overflow:ellipsis;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:1rem;background:#fff;color:var(--text)}
 .hint{color:var(--muted);font-size:.88rem;margin:2px 0 0}
 .result{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 .box{border-radius:8px;padding:12px;text-align:center;border:1px solid var(--line)}
@@ -60,6 +60,7 @@ a{color:var(--teal)}
     <div id="cats"></div>
     <label for="att" id="l-att"></label>
     <select id="att"></select>
+    <p class="hint" id="att-hint"></p>
     <label for="tol" id="l-tol"></label>
     <select id="tol"></select>
     <p class="hint" id="tol-hint"></p>
@@ -125,11 +126,14 @@ function render(){
   M.consequence_categories.forEach((c,i)=>{
     const lab=document.createElement("label"); lab.textContent=c[k]; lab.htmlFor="cat"+i;
     const s=document.createElement("select"); s.id="cat"+i;
-    opt(s, [[0, "0 - "+(k==="ar"?"لا ينطبق":"Not relevant")]].concat(c.levels.map((l,j)=>[j+1,(j+1)+" - "+l[k]])), state.cats[i]);
+    opt(s, [[0, "0 - "+(k==="ar"?"لا ينطبق":"Not relevant")]].concat(M.consequence_names.map(n=>[n.score, n.score+" - "+n[k]])), state.cats[i]);
     s.onchange=()=>{state.cats[i]=+s.value;render();};
-    cats.appendChild(lab); cats.appendChild(s);
+    const hint=document.createElement("p"); hint.className="hint"; hint.id="cat"+i+"-hint";
+    hint.textContent = state.cats[i] ? c.levels[state.cats[i]-1][k] : "";
+    cats.appendChild(lab); cats.appendChild(s); cats.appendChild(hint);
   });
-  opt($("att"), M.attackers.map(a=>[a.level, a.level+" - "+a[k]]), state.att);
+  opt($("att"), M.attackers.map(a=>[a.level, a.level+" - "+a["short_"+k]]), state.att);
+  $("att-hint").textContent = M.attackers.find(a=>a.level==state.att)[k];
   opt($("tol"), Array.from({length:25},(_,i)=>[i+1,String(i+1)]), state.tol);
   const c = Math.max(...state.cats), score = c*state.lk;
   $("r-c").textContent = c || "-";
@@ -161,8 +165,8 @@ render();
 
 
 def build(m: dict, out: Path) -> None:
-    keep = {k: m[k] for k in ("likelihood", "consequence_categories", "risk_levels", "tolerable_default",
-                              "security_levels", "attackers")}
+    keep = {k: m[k] for k in ("likelihood", "consequence_categories", "consequence_names", "risk_levels",
+                              "tolerable_default", "security_levels", "attackers")}
     keep["slt_cap_by_consequence"] = {str(k): v for k, v in m["slt_cap_by_consequence"].items()}
     data = json.dumps(keep, ensure_ascii=False, separators=(",", ":"))
     out.parent.mkdir(parents=True, exist_ok=True)

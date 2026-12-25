@@ -24,8 +24,8 @@ steps:
     who_ar: الميسّر، مدير التقنية التشغيلية، ممثل المخاطر أو السلامة
     inputs_en: Network drawings, asset list, process safety studies (HAZOP/PHA), last audit findings
     inputs_ar: مخططات الشبكة، قائمة الأصول، دراسات السلامة (HAZOP/PHA)، ملاحظات آخر تدقيق
-    output_en: Signed-off scales and tolerable risk on sheet '3 Scales'
-    output_ar: مقاييس معتمدة وحد المخاطر المقبولة في ورقة '3 Scales'
+    output_en: Signed-off scales and tolerable risk on sheet 3 Scales
+    output_ar: مقاييس معتمدة وحد المخاطر المقبولة في ورقة المقاييس
     sheet: "3 Scales"
     time: "1-2 weeks before"
     otcc: ["1-3-1", "1-3-1-1"]
@@ -214,10 +214,10 @@ security_levels:
   - {sl: 4, en: "Protects against an attacker with large resources, deep OT knowledge and strong motivation (for example a state-backed group)", ar: "يحمي من مهاجم بموارد كبيرة ومعرفة عميقة بأنظمة التحكم ودافع قوي (مثل مجموعة مدعومة من دولة)"}
 
 attackers:  # threat source capability, used to suggest SL-T
-  - {level: 1, en: "Mistake or casual misuse", ar: "خطأ أو سوء استخدام غير مقصود"}
-  - {level: 2, en: "Simple attacker (general IT skills)", ar: "مهاجم بسيط (مهارات تقنية عامة)"}
-  - {level: 3, en: "Skilled attacker with OT knowledge", ar: "مهاجم ماهر يعرف أنظمة التحكم"}
-  - {level: 4, en: "State-backed attacker", ar: "مهاجم مدعوم من دولة"}
+  - {level: 1, en: "Mistake or casual misuse", ar: "خطأ أو سوء استخدام غير مقصود", short_en: "Mistake", short_ar: "خطأ"}
+  - {level: 2, en: "Simple attacker (general IT skills)", ar: "مهاجم بسيط (مهارات تقنية عامة)", short_en: "Simple attacker", short_ar: "مهاجم بسيط"}
+  - {level: 3, en: "Skilled attacker with OT knowledge", ar: "مهاجم ماهر يعرف أنظمة التحكم", short_en: "Skilled OT attacker", short_ar: "مهاجم ماهر"}
+  - {level: 4, en: "State-backed attacker", ar: "مهاجم مدعوم من دولة", short_en: "State-backed", short_ar: "مدعوم من دولة"}
 
 # Suggested SL-T = the attacker level, capped by how bad the consequence is.
 # This is a starting point for the team's discussion, written for this kit; it is not
@@ -281,8 +281,8 @@ countermeasures:
 otcc_links:
   - {id: "1-3-1", en: "Establish an OT/ICS cybersecurity risk management methodology and assessments", ar: "وضع منهجية لإدارة مخاطر الأمن السيبراني للتقنية التشغيلية وإجراء التقييمات", kit_en: "Whole kit: method in docs/method.md, workbook", kit_ar: "الحقيبة كاملة: المنهجية وملف التقييم"}
   - {id: "1-3-1-1", en: "Integrate OT/ICS cyber risk management with process safety risk management", ar: "دمج مخاطر الأمن السيبراني مع إدارة مخاطر سلامة العمليات", kit_en: "Step 0 and 2; safety consequence scale; HSE in the team", kit_ar: "الخطوتان 0 و2؛ مقياس أثر السلامة؛ ممثل السلامة في الفريق"}
-  - {id: "1-3-1-2", en: "Run risk assessments periodically, including third-party and regulatory changes", ar: "إجراء تقييم المخاطر دورياً ومع تغيّر الأطراف الخارجية أو التنظيمات", kit_en: "Step 5; review date on '0 Start'; vendor threat T02", kit_ar: "الخطوة 5؛ تاريخ المراجعة؛ تهديد المورّد T02"}
-  - {id: "1-3-1-3", en: "Record OT/ICS cyber risks in the organizational risk register", ar: "تسجيل مخاطر التقنية التشغيلية في سجل مخاطر الجهة", kit_en: "Sheet '10 Risk register' (copy into the company register)", kit_ar: "ورقة '10 Risk register' (تُنسخ إلى سجل الجهة)"}
+  - {id: "1-3-1-2", en: "Run risk assessments periodically, including third-party and regulatory changes", ar: "إجراء تقييم المخاطر دورياً ومع تغيّر الأطراف الخارجية أو التنظيمات", kit_en: "Step 5; review date on sheet 1 Scope; vendor threat T02", kit_ar: "الخطوة 5؛ تاريخ المراجعة؛ تهديد المورّد T02"}
+  - {id: "1-3-1-3", en: "Record OT/ICS cyber risks in the organizational risk register", ar: "تسجيل مخاطر التقنية التشغيلية في سجل مخاطر الجهة", kit_en: "Sheet 10 Risk register (copy into the company register)", kit_ar: "ورقة سجل المخاطر رقم 10 (تُنسخ إلى سجل الجهة)"}
   - {id: "1-3-1-4", en: "Assign each OT/ICS facility a level using the approved method", ar: "تحديد مستوى كل منشأة تقنية تشغيلية بالطريقة المعتمدة", kit_en: "Facility level field on '1 Scope'", kit_ar: "حقل مستوى المنشأة في ورقة النطاق"}
   - {id: "1-3-1-5", en: "Include qualitative cyber risk analysis in Process Hazard Analysis (PHA)", ar: "تضمين تحليل نوعي للمخاطر السيبرانية في تحليل مخاطر العمليات (PHA)", kit_en: "Step 2 uses PHA results; cyber scenarios can go back into the next PHA", kit_ar: "الخطوة 2 تستخدم نتائج PHA؛ ويمكن إعادة السيناريوهات السيبرانية إلى PHA القادم"}
   - {id: "1-3-1-6", en: "Document and approve justification for requirements that cannot be implemented", ar: "توثيق واعتماد مبررات المتطلبات التي يتعذر تطبيقها", kit_en: "Risk acceptance form", kit_ar: "نموذج قبول المخاطر"}

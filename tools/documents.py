@@ -171,6 +171,8 @@ class Doc:
             for gc, w in zip(grid.findall(qn("w:gridCol")), widths, strict=True):
                 gc.set(qn("w:w"), str(int(w * 567)))
             _set(t._tbl.tblPr, "w:tblLayout", **{"w:type": "fixed"})
+        for row in t.rows:  # never split a row across two pages
+            _set(row._tr.get_or_add_trPr(), "w:cantSplit")
         if header:
             trpr = t.rows[0]._tr.get_or_add_trPr()
             _set(trpr, "w:tblHeader")
@@ -367,7 +369,7 @@ def management_report(m: dict, lang: str, out: Path, ex: dict | None = None, ima
                          purpose[z["id"]][0 if lang == "en" else 1],
                          ini[k] if ini else "", f"{ini['score']} {lvl(lang, ini['level'])}" if ini else "",
                          z["final"]])
-        d.table(rows, widths=[3.6, 4, 4.6, 2.4, 1.6])
+        d.table(rows, widths=[3.4, 3.8, 4.2, 2.4, 2.4])
         d.para(T(lang, f"{len(ex['conduits'])} conduits connect the zones; each one lists the only traffic allowed "
                        "(workbook sheet 5b).",
                  f"تربط {len(ex['conduits'])} قنوات بين المناطق، ولكل قناة قائمة بالاتصالات المسموحة فقط "
@@ -376,7 +378,7 @@ def management_report(m: dict, lang: str, out: Path, ex: dict | None = None, ima
         d.placeholder_box(T(lang, "[Insert your zone and conduit drawing]", "[أدرج مخطط المناطق والقنوات]"))
         d.table([[T(lang, "Zone", "المنطقة"), T(lang, "Purpose", "الغرض"), T(lang, "Worst case", "أسوأ احتمال"),
                   T(lang, "Initial risk", "المخاطر الأولية"), T(lang, "SL-T", "المستوى المستهدف")]] +
-                [["[ ]"] * 5 for _ in range(4)], widths=[3.6, 4, 4.6, 2.4, 1.6])
+                [["[ ]"] * 5 for _ in range(4)], widths=[3.4, 3.8, 4.2, 2.4, 2.4])
 
     # 5 results
     d.heading(T(lang, "5. Risk results", "5. نتائج المخاطر"))
@@ -427,12 +429,12 @@ def management_report(m: dict, lang: str, out: Path, ex: dict | None = None, ima
             rows.append([a[0], a[3] if lang == "en" else a[4], a[5] if lang == "en" else a[6], a[7], money(a[8]),
                          a[2]])
         rows.append(["", T(lang, "Total", "الإجمالي"), "", "", money(total_cost), ""])
-        d.table(rows, widths=[1.2, 6.6, 3.4, 2.2, 2, 2], size=9)
+        d.table(rows, widths=[1.5, 6.2, 3.3, 2.3, 2.1, 2], size=9)
         d.note(T(lang, "Costs are rough estimates for budgeting; get quotes before you buy.",
                  "التكاليف تقديرية للميزانية فقط؛ اطلب عروض أسعار قبل الشراء."))
     else:
         d.table([head] + [["[A..]", "[ ]", "[ ]", "[ ]", "[ ]", "[ ]"] for _ in range(6)],
-                widths=[1.2, 6.6, 3.4, 2.2, 2, 2])
+                widths=[1.5, 6.2, 3.3, 2.3, 2.1, 2])
 
     # 8 acceptance
     d.heading(T(lang, "8. Risks that need your acceptance", "8. مخاطر تحتاج قبولكم"))
@@ -446,10 +448,10 @@ def management_report(m: dict, lang: str, out: Path, ex: dict | None = None, ima
             r = byid[a["risk"]]
             rows.append([a["id"], f"{r['id']}: {r[f'scenario_{k}']}", f"{r['after']} {lvl(lang, r['level_after'])}",
                          a[f"why_{k}"], a[f"compensating_{k}"], a["until"]])
-        d.table(rows, widths=[1.4, 3.6, 2, 3.8, 3.8, 2], size=9)
+        d.table(rows, widths=[1.6, 3.4, 2, 3.6, 3.6, 2.4], size=9)
     else:
         d.table([head] + [["[RA-..]", "[ ]", "[ ]", "[ ]", "[ ]", "[ ]"] for _ in range(2)],
-                widths=[1.4, 3.6, 2, 3.8, 3.8, 2])
+                widths=[1.6, 3.4, 2, 3.6, 3.6, 2.4])
     d.para(T(lang, "Each accepted risk has a signed risk acceptance form (OTCC 1-3-1-6 and 1-3-1-7).",
              "لكل خطر مقبول نموذج قبول موقّع (ضوابط OTCC 1-3-1-6 و1-3-1-7)."))
 
@@ -483,7 +485,7 @@ def management_report(m: dict, lang: str, out: Path, ex: dict | None = None, ima
             rows.append([r["id"], r["zone"], r[f"scenario_{k}"], r["before"], r["after"], ", ".join(r["cms"])])
             fills[(i, 3)] = LEVEL_FILL[r["level_before"]["id"]]
             fills[(i, 4)] = LEVEL_FILL[r["level_after"]["id"]]
-        d.table(rows, widths=[1.2, 1.4, 7.6, 1.5, 1.5, 3.6], fills=fills, size=9)
+        d.table(rows, widths=[1.5, 1.7, 7.2, 1.5, 1.5, 3.4], fills=fills, size=9)
         d.para(T(lang, "Full details (weakness, existing controls, scores per category, owners) are in the workbook.",
                  "التفاصيل الكاملة (الثغرة والضوابط الحالية ودرجات كل فئة والمالكون) موجودة في ملف التقييم."))
     d.footer(T(lang, f"Made with {REPO} - {REPO_URL}", f"أُعدّ باستخدام {REPO} - {REPO_URL}"))
@@ -569,7 +571,7 @@ def zone_requirements(m: dict, lang: str, out: Path, ex: dict | None = None) -> 
             d.table([[T(lang, "ID", "الرقم"), T(lang, "Countermeasure", "الضابط"), "IEC 62443-3-3", "OTCC"]] +
                     [["", "", "", ""] for _ in range(5)], widths=[1.5, 9.5, 3, 2])
             d.heading(T(lang, "Assumptions and limits the operator must keep", "افتراضات وقيود يجب أن يلتزم بها التشغيل"), 2)
-            d.bullets(["", ""])
+            d.bullets([T(lang, "[assumption]", "[افتراض]"), T(lang, "[limit]", "[قيد]")])
             continue
         zinfo = next(x for x in ex["zones"] if x[0] == z["id"])
         d.heading(f"{z['id']} {z[k]}")
